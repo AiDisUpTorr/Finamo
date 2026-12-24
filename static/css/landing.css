@@ -43,20 +43,12 @@
 }
 
 .navbar .nav-brand {
-    gap: 0.55rem;
+    gap: 0.6rem;
 }
 
-.navbar .brand-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(30, 58, 138, 0.09);
-    color: #1e3a8a;
-    font-size: 0.95rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+.navbar .brand-logo {
+    width: 29px;
+    filter: drop-shadow(0 2px 5px rgba(30, 104, 232, 0.24));
 }
 
 .navbar .brand-name {
