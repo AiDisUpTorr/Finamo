@@ -236,7 +236,7 @@
         <a href="#ebi-rule" class="px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">EBI Rule</a>
         <a href="#balance" class="px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">Assets &amp; Liabilities</a>
         <a href="#wisdom" class="px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">Buffett Wisdom</a>
-        <a href="#tutorial" class="px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">Finamo tutorial</a>
+        <a href="#tutorial" data-open-modal="tutorialModal" class="px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">Finamo tutorial</a>
         <hr class="my-2 border-white/15" />
         <button type="button" data-open-modal="signinModal" class="text-left px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">Sign in</button>
       </div>
@@ -723,7 +723,7 @@
     </div>
   </div>
 
-  <!-- Interactive [Finamo tutorial] Modal Player -->
+  <!-- Finamo Tutorial YouTube Video Modal -->
   <div id="tutorialModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
     <div class="modal-panel glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 relative overflow-hidden">
       <button type="button" data-close-modal class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close tutorial modal">
@@ -731,38 +731,23 @@
       </button>
 
       <div class="flex flex-wrap items-center gap-3 mb-5 pr-8">
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold/15 text-gold border border-gold/30">[Finamo tutorial]</span>
-        <h3 id="tutorialModalTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Interactive Storyboard</h3>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold/15 text-gold border border-gold/30">Finamo Tutorial</span>
+        <h3 id="tutorialModalTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Getting Started Walkthrough</h3>
       </div>
 
-      <!--
-        TIP: To embed your real YouTube video later, replace the storyboard container below with:
-        <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Finamo tutorial" allowfullscreen></iframe>
-      -->
-      <div id="tutorialStage" data-youtube-embed="" class="rounded-2xl bg-obsidian/80 border border-white/12 p-6 sm:p-10 min-h-[240px] flex flex-col justify-between relative overflow-hidden">
-        <div class="space-y-3 relative z-10">
-          <span id="storyTag" class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-blue-300 border border-electric/30">Track Expenses</span>
-          <h4 id="storyHeading" class="font-display font-bold text-2xl sm:text-3xl text-white">Spot every silent leak early.</h4>
-          <p id="storyCopy" class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-            Log daily spending effortlessly and reveal recurring subscriptions before they quietly become liabilities.
-          </p>
-        </div>
-
-        <!-- Progress bar & playback controls -->
-        <div class="relative z-10 mt-8 space-y-4">
-          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div id="storyBar" class="h-full bg-gradient-to-r from-electric via-gold to-emeraldglow w-0"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-story-chapter="expense" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-midnight">Track Expenses</button>
-              <button type="button" data-story-chapter="budget" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">Plan Budgets</button>
-              <button type="button" data-story-chapter="invest" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">Grow Assets</button>
-            </div>
-            <button type="button" id="storyToggleBtn" class="px-4 py-1.5 rounded-full text-xs font-semibold border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition-colors">Pause</button>
-          </div>
-        </div>
+      <!-- Replace the YouTube embed URL in src and data-src below with your own tutorial video -->
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-obsidian border border-white/12 shadow-2xl">
+        <iframe
+          id="tutorialVideo"
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/M7lc1UVf-VE"
+          data-src="https://www.youtube.com/embed/M7lc1UVf-VE"
+          title="Finamo Tutorial"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
   </div>
@@ -1041,19 +1026,39 @@
       el.addEventListener('click', () => mobileMenu.classList.add('hidden'))
     );
 
+    const tutorialVideo = document.getElementById('tutorialVideo');
+
+    function stopTutorialVideo() {
+      if (tutorialVideo && tutorialVideo.getAttribute('src')) {
+        tutorialVideo.setAttribute('src', '');
+      }
+    }
+
     function openModal(id) {
       const m = document.getElementById(id);
       if (!m) return;
+      if (id === 'tutorialModal' && tutorialVideo) {
+        const videoSrc = tutorialVideo.getAttribute('data-src');
+        if (tutorialVideo.getAttribute('src') !== videoSrc) {
+          tutorialVideo.setAttribute('src', videoSrc);
+        }
+      }
       m.classList.add('open');
-      if (id === 'tutorialModal') startStory(currentChapter);
     }
     function closeAllModals() {
+      const tutorialOpen = document.getElementById('tutorialModal').classList.contains('open');
       document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
-      stopStoryTimer();
+      if (tutorialOpen) stopTutorialVideo();
     }
 
     document.querySelectorAll('[data-open-modal]').forEach((btn) =>
-      btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-modal')))
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(btn.getAttribute('data-open-modal'));
+      })
+    );
+    document.querySelectorAll('[data-open-tutorial-chapter]').forEach((btn) =>
+      btn.addEventListener('click', () => openModal('tutorialModal'))
     );
     document.querySelectorAll('[data-close-modal]').forEach((btn) =>
       btn.addEventListener('click', closeAllModals)
@@ -1075,93 +1080,6 @@
     document.getElementById('startForm').addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('startFeedback').classList.remove('hidden');
-    });
-
-    // ---------- 6. Interactive [Finamo tutorial] Storyboard ----------
-    const chapters = {
-      expense: {
-        tag: 'Track Expenses',
-        tagClass: 'bg-electric/15 text-blue-300 border-electric/30',
-        heading: 'Spot every silent leak early.',
-        copy: 'Log daily spending effortlessly and reveal recurring subscriptions before they quietly become liabilities.',
-        next: 'budget',
-      },
-      budget: {
-        tag: 'Plan Budgets',
-        tagClass: 'bg-gold/15 text-amber-200 border-gold/30',
-        heading: 'Shield every upcoming bill.',
-        copy: 'Assign every incoming currency a clear lane so due dates, utilities, and commitments never catch you off guard.',
-        next: 'invest',
-      },
-      invest: {
-        tag: 'Grow Assets',
-        tagClass: 'bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30',
-        heading: 'Let Money Work For You.',
-        copy: 'Direct disciplined surplus into long-term compounding assets and tilt your balance sheet toward lasting freedom.',
-        next: 'expense',
-      },
-    };
-
-    let currentChapter = 'expense';
-    let isPlaying = true;
-    let storyTimer = null;
-    const storyBar = document.getElementById('storyBar');
-    const storyToggleBtn = document.getElementById('storyToggleBtn');
-
-    function stopStoryTimer() {
-      clearTimeout(storyTimer);
-      storyBar.classList.remove('progress-running');
-      storyBar.style.animationDuration = '';
-    }
-
-    function renderChapter(key) {
-      currentChapter = key;
-      const c = chapters[key];
-      document.getElementById('storyTag').textContent = c.tag;
-      document.getElementById('storyTag').className = `inline-flex px-3 py-1 rounded-full text-xs font-semibold border ${c.tagClass}`;
-      document.getElementById('storyHeading').textContent = c.heading;
-      document.getElementById('storyCopy').textContent = c.copy;
-
-      document.querySelectorAll('.story-btn').forEach((b) => {
-        const active = b.getAttribute('data-story-chapter') === key;
-        b.className = active
-          ? 'story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-midnight'
-          : 'story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20';
-      });
-    }
-
-    function startStory(key) {
-      renderChapter(key);
-      stopStoryTimer();
-      isPlaying = true;
-      storyToggleBtn.textContent = 'Pause';
-      void storyBar.offsetWidth;
-      storyBar.style.animationDuration = '5.2s';
-      storyBar.classList.add('progress-running');
-      storyTimer = setTimeout(() => {
-        if (document.getElementById('tutorialModal').classList.contains('open') && isPlaying) {
-          startStory(chapters[key].next);
-        }
-      }, 5200);
-    }
-
-    document.querySelectorAll('.story-btn').forEach((btn) =>
-      btn.addEventListener('click', () => startStory(btn.getAttribute('data-story-chapter')))
-    );
-    document.querySelectorAll('[data-open-tutorial-chapter]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        currentChapter = btn.getAttribute('data-open-tutorial-chapter');
-        openModal('tutorialModal');
-      })
-    );
-    storyToggleBtn.addEventListener('click', () => {
-      if (isPlaying) {
-        isPlaying = false;
-        stopStoryTimer();
-        storyToggleBtn.textContent = 'Play';
-      } else {
-        startStory(currentChapter);
-      }
     });
   </script>
 </body>
