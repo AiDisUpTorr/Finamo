@@ -7,7 +7,7 @@ client = TestClient(app)
 
 def test_html_pages_and_static_assets():
     for path, expected in [
-        ("/", "Spendly"),
+        ("/", "Finamo"),
         ("/register", "Create your account"),
         ("/login", "Welcome back"),
     ]:
