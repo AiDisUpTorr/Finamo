@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Finamo{% endblock %}
+
+{% block head %}
+<style>
+    .privacy-backdrop {
+        background:
+            radial-gradient(circle at 14% 16%, rgba(192, 57, 43, 0.15), transparent 44%),
+            radial-gradient(circle at 86% 42%, rgba(193, 127, 36, 0.12), transparent 46%),
+            radial-gradient(circle at 24% 86%, rgba(192, 57, 43, 0.12), transparent 46%);
+        padding: 4rem 2rem 5rem;
+    }
+
+    .privacy-container {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.35rem;
+    }
+
+    .hero-badge.red-zone-badge {
+        background: rgba(192, 57, 43, 0.12);
+        color: var(--danger);
+        border: 1px solid rgba(192, 57, 43, 0.28);
+    }
+
+    .glass-card {
+        background: rgba(255, 252, 251, 0.52);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-left: 3px solid rgba(192, 57, 43, 0.35);
+        border-radius: var(--radius-md);
+        box-shadow: 0 8px 32px rgba(192, 57, 43, 0.06), 0 4px 16px rgba(15, 15, 15, 0.04);
+        padding: 1.75rem 2rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .glass-card.is-checked {
+        border-color: rgba(192, 57, 43, 0.45);
+        border-left-color: var(--danger);
+        box-shadow: 0 10px 32px rgba(192, 57, 43, 0.12);
+    }
+
+    .policy-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .round-tick {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        border-radius: 50%;
+        border: 2px solid rgba(192, 57, 43, 0.5);
+        background: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+        display: inline-grid;
+        place-content: center;
+        transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .round-tick::after {
+        content: "✓";
+        color: var(--paper);
+        font-size: 0.85rem;
+        font-weight: 700;
+        transform: scale(0);
+        transition: transform 0.15s ease;
+    }
+
+    .round-tick:checked {
+        background: var(--danger);
+        border-color: var(--danger);
+    }
+
+    .round-tick:checked::after {
+        transform: scale(1);
+    }
+
+    .round-tick:focus-visible {
+        outline: 2px solid var(--danger);
+        outline-offset: 2px;
+    }
+
+    .approval-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    .approval-label {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+    }
+
+    .btn-accept {
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+        border-radius: var(--radius-sm);
+        border: none;
+        background: var(--danger);
+        color: var(--paper);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s, background 0.2s;
+    }
+
+    .btn-accept:hover:not(:disabled) {
+        background: var(--ink);
+    }
+
+    .btn-accept:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .approval-status {
+        display: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--danger);
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="privacy-backdrop">
+    <section class="privacy-container">
+        <div>
+            <span class="hero-badge red-zone-badge">Privacy and Concerns</span>
+            <h1 class="cta-title">Privacy Policy</h1>
+            <p class="auth-subtitle">
+                Each privacy safeguard below is strictly important and confidential between Finamo (the company) and you (the user). Tick to approve and proceed.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="policy-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">1. Data We Collect</h2>
+                </div>
+                <input type="checkbox" class="round-tick policy-tick" aria-label="Approve Data We Collect">
+            </div>
+            <p class="feature-body">
+                We collect only the information required to operate your personal expense tracker: your name, email address, encrypted password credentials, and the expense entries (amounts, categories, dates, and notes) you choose to record.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="policy-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">2. How We Use Your Data</h2>
+                </div>
+                <input type="checkbox" class="round-tick policy-tick" aria-label="Approve How We Use Your Data">
+            </div>
+            <p class="feature-body">
+                Your financial records remain strictly confidential between Finamo and you. We use your data exclusively to authenticate your account, calculate spending summaries, filter expenses by period, and maintain reliable application performance—never to sell to advertisers.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="policy-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">3. Data Storage</h2>
+                </div>
+                <input type="checkbox" class="round-tick policy-tick" aria-label="Approve Data Storage">
+            </div>
+            <p class="feature-body">
+                Account credentials and transaction logs are stored in Finamo's protected application database using hashed passwords and restricted access controls. You may modify or remove your recorded expenses at any time from your account.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="policy-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">4. Third Party Services</h2>
+                </div>
+                <input type="checkbox" class="round-tick policy-tick" aria-label="Approve Third Party Services">
+            </div>
+            <p class="feature-body">
+                Finamo loads web typography via Google Fonts to render the interface consistently across devices. We do not share your private expense entries or personal account balances with external analytics brokers or third-party marketing networks.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="policy-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">5. Contact Us</h2>
+                </div>
+                <input type="checkbox" class="round-tick policy-tick" aria-label="Approve Contact Us">
+            </div>
+            <p class="feature-body">
+                If you have questions regarding confidential data handling, account deletion requests, or security concerns, please contact the Finamo privacy team at privacy@finamo.example.com.
+            </p>
+        </div>
+
+        <div class="glass-card approval-card">
+            <label class="approval-label" for="approve-all-privacy">
+                <input type="checkbox" id="approve-all-privacy" class="round-tick">
+                <span>I confirm that I have read and approve all Important &amp; Confidential privacy safeguards between the company and user.</span>
+            </label>
+            <button type="button" id="accept-privacy-btn" class="btn-accept" disabled>
+                I accept and Agreed To Proceed with Conditions
+            </button>
+            <p id="privacy-approval-status" class="approval-status" role="status">
+                ✓ Privacy Policy approved and accepted. Proceeding...
+            </p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const policyTicks = Array.from(document.querySelectorAll('.policy-tick'));
+        const approveAll = document.getElementById('approve-all-privacy');
+        const acceptBtn = document.getElementById('accept-privacy-btn');
+        const statusMsg = document.getElementById('privacy-approval-status');
+
+        function syncState() {
+            policyTicks.forEach(function (tick) {
+                tick.closest('.glass-card').classList.toggle('is-checked', tick.checked);
+            });
+            const allChecked = policyTicks.every(function (tick) { return tick.checked; });
+            approveAll.checked = allChecked;
+            acceptBtn.disabled = !allChecked;
+        }
+
+        policyTicks.forEach(function (tick) {
+            tick.addEventListener('change', syncState);
+        });
+
+        approveAll.addEventListener('change', function () {
+            policyTicks.forEach(function (tick) { tick.checked = approveAll.checked; });
+            syncState();
+        });
+
+        acceptBtn.addEventListener('click', function () {
+            statusMsg.style.display = 'block';
+            acceptBtn.disabled = true;
+            setTimeout(function () {
+                window.location.href = '/';
+            }, 900);
+        });
+    })();
+</script>
+{% endblock %}
