@@ -1,0 +1,435 @@
+/* ------------------------------------------------------------------ */
+/* Elevated Light-Gray Curved Navbar (landing.html)                    */
+/* ------------------------------------------------------------------ */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: min(1160px, calc(100% - 2.5rem));
+    height: 54px;
+    margin: 0 auto -54px;
+    padding: 0 0.55rem 0 1.35rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background:
+        linear-gradient(180deg, rgba(246, 248, 251, 0.94) 0%, rgba(228, 232, 240, 0.9) 100%) padding-box,
+        linear-gradient(120deg, rgba(30, 58, 138, 0.6) 0%, rgba(255, 255, 255, 0.96) 36%, rgba(148, 163, 184, 0.7) 70%, rgba(23, 37, 84, 0.65) 100%) border-box;
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow:
+        0 12px 30px -6px rgba(6, 12, 28, 0.42),
+        0 4px 10px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(1rem);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.navbar:hover {
+    background:
+        linear-gradient(180deg, rgba(250, 251, 253, 0.97) 0%, rgba(234, 238, 245, 0.94) 100%) padding-box,
+        linear-gradient(120deg, #1e3a8a 0%, #ffffff 34%, #94a3b8 64%, #ffffff 84%, #172554 100%) border-box;
+    box-shadow:
+        0 16px 36px -6px rgba(8, 15, 38, 0.48),
+        0 0 0 2px rgba(255, 255, 255, 0.32),
+        0 6px 20px rgba(30, 58, 138, 0.28),
+        inset 0 1px 1px #ffffff;
+    transform: translateY(0.9rem);
+}
+
+.navbar .nav-inner {
+    height: 100%;
+    max-width: none;
+}
+
+.navbar .nav-brand {
+    gap: 0.55rem;
+}
+
+.navbar .brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(30, 58, 138, 0.09);
+    color: #1e3a8a;
+    font-size: 0.95rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.navbar .brand-name {
+    color: #0f172a;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.navbar .nav-links {
+    gap: 0.45rem;
+}
+
+.navbar .nav-links a:not(.nav-cta) {
+    color: #334155;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.navbar .nav-links a:not(.nav-cta):hover {
+    color: #0f172a;
+    background: rgba(15, 23, 42, 0.06);
+}
+
+.navbar .nav-links .nav-cta {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+    color: #f8fafc !important;
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.navbar .nav-links .nav-cta:hover {
+    background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%) !important;
+    box-shadow:
+        0 5px 14px rgba(30, 58, 138, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transform: translateY(-0.5px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero Section — Ethena-style Cyberspace Hero                         */
+/* ------------------------------------------------------------------ */
+
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 6.25rem 4.5rem 1.75rem;
+    background-color: #05060b;
+    color: #dbe5f5;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Subtle ASCII / dot-column matrix texture + diagonal corner glow */
+.hero-matrix-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 72% 46%, rgba(56, 98, 190, 0.14) 0%, rgba(12, 18, 38, 0.04) 36%, transparent 62%),
+        radial-gradient(ellipse at 8% 6%, rgba(88, 130, 235, 0.16) 0%, transparent 38%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(90, 118, 190, 0.045) 0px,
+            rgba(90, 118, 190, 0.045) 1px,
+            transparent 1px,
+            transparent 14px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(90, 118, 190, 0.035) 0px,
+            rgba(90, 118, 190, 0.035) 1px,
+            transparent 1px,
+            transparent 16px
+        );
+}
+
+/* Main center stage: Headline left, Play button center, Globe right */
+.hero-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    margin: auto;
+    padding: 2rem 0 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(320px, 500px);
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.hero .hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.35rem, 4.1vw, 3.55rem);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.85rem;
+    background: linear-gradient(180deg, #dde7f8 0%, #b7c6e1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: #cbd7ec;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.45rem;
+    border-radius: 999px;
+    background: rgba(14, 17, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 4px 18px rgba(0, 0, 0, 0.45);
+    color: #eef3fb;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.hero-cta-pill:hover {
+    background: rgba(28, 35, 54, 0.92);
+    border-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1px);
+}
+
+/* Center Play Button */
+.hero-play-btn {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(232, 235, 242, 0.94);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hero-play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    background: #ffffff;
+}
+
+.hero-play-btn svg {
+    width: 22px;
+    height: 22px;
+    margin-left: 3px;
+    fill: #aeb5c2;
+}
+
+/* Right 3D Night-Lights Earth Globe */
+.hero-globe-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.hero-globe-canvas {
+    width: min(460px, 100%);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    display: block;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 38px rgba(78, 128, 235, 0.12));
+}
+
+/* Bottom Metrics Bar */
+.hero-metrics-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 1.85rem;
+    z-index: 2;
+}
+
+/* Horizontal divider line with left-center specular highlight */
+.hero-metrics-divider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(130, 155, 205, 0.16) 0%,
+        rgba(155, 180, 230, 0.28) 22%,
+        rgba(230, 242, 255, 0.88) 33%,
+        rgba(155, 180, 230, 0.26) 46%,
+        rgba(120, 145, 195, 0.16) 100%
+    );
+}
+
+.hero-metrics-divider::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 26%;
+    width: 14%;
+    height: 5px;
+    background: radial-gradient(ellipse at center, rgba(210, 230, 255, 0.45) 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.hero-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem;
+    text-align: center;
+    align-items: start;
+}
+
+.hero-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.hero-metric-value {
+    font-family: var(--font-body);
+    font-size: clamp(1.6rem, 2.35vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #dce6f7;
+}
+
+.hero-metric-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8f9bb3;
+}
+
+.hero-metric-label svg {
+    width: 14px;
+    height: 14px;
+    stroke: #8f9bb3;
+    fill: none;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+}
+
+/* Bottom Scroll Chevron */
+.hero-scroll-chevron {
+    margin: 0.65rem auto 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ba7be;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.hero-scroll-chevron:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.hero-scroll-chevron svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 980px) {
+    .navbar {
+        width: calc(100% - 1.5rem);
+        padding: 0 0.5rem 0 1.1rem;
+    }
+
+    .hero {
+        padding: 5.75rem 2rem 1.5rem;
+        text-align: left;
+    }
+
+    .hero-stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .hero-copy {
+        align-items: center;
+    }
+
+    .hero-play-btn {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+    }
+
+    .hero-play-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .hero-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 1.5rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .hero {
+        padding: 5.5rem 1.25rem 1.5rem;
+    }
+
+    .hero-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,92 +1,1144 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finamo — Let Money Work For You</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            midnight: '#0D1B2A',
+            slatecool: '#6B7F99',
+            gold: '#D4AF37',
+            electric: '#4F8BFF',
+            emeraldglow: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
 
-{% block title %}Finamo — Track Every Rupee{% endblock %}
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
 
-{% block content %}
+    /* Architectural grid overlay */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
 
-<section class="hero">
-    <div class="hero-inner">
-        <div class="hero-badge">Personal Finance Tracker</div>
-        <h1 class="hero-title">
-            Know where your<br>
-            <em>money goes</em>
-        </h1>
-        <p class="hero-subtitle">
-            Log expenses, understand your spending patterns,
-            and take control of your financial life —
-            one transaction at a time.
+    /* Ambient navy & champagne gold radial glows */
+    .ambient-glow {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(79, 139, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 52% 72%, rgba(16, 185, 129, 0.08), transparent 48%);
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 26, 46, 0.68), rgba(9, 14, 26, 0.56));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Floating currency bubbles */
+    .currency-bubble {
+      position: fixed;
+      bottom: -120px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      color: rgba(255, 255, 255, 0.52);
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.16), rgba(79, 139, 255, 0.05) 55%, rgba(7, 11, 20, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08), 0 0 24px rgba(79, 139, 255, 0.08);
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.95);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--bubble-opacity, 0.55);
+      }
+      85% {
+        opacity: var(--bubble-opacity, 0.55);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 28px), -125vh, 0) scale(1.06);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle pulse for center play trigger */
+    @keyframes ringPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.28), 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(212, 175, 55, 0), 0 12px 36px rgba(79, 139, 255, 0.28);
+      }
+    }
+    .play-pulse {
+      animation: ringPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Smooth SVG path transitions */
+    .smooth-svg {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Balance beam pivot */
+    #balanceBeam {
+      transform-origin: center center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    /* Storyboard progress fill */
+    @keyframes storyProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .progress-running {
+      animation-name: storyProgress;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-gold/30 selection:text-white">
+
+  <!-- Full-page architectural grid & ambient glow -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
+
+  <!-- Floating Glass Currency Bubbles Layer (populated by JS, zero numbers) -->
+  <div id="bubbleField" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Top Floating White Rounded Pill Navbar -->
+  <header class="fixed top-4 sm:top-6 inset-x-0 z-40 px-4 sm:px-6 flex justify-center">
+    <nav class="w-full max-w-5xl bg-white/95 backdrop-blur-xl text-midnight rounded-full shadow-[0_18px_50px_rgba(0,0,0,0.45)] border border-white/80 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4">
+      <!-- Left: Custom Business Finance Hexagon SVG Logo + Finamo Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus:outline-none group">
+        <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Finamo logo">
+          <!-- Hexagonal Shield -->
+          <path d="M20 2.5L35 11.2V28.8L20 37.5L5 28.8V11.2L20 2.5Z" fill="#0D1B2A" stroke="#6B7F99" stroke-width="1.5" />
+          <!-- Subtle inner hairline -->
+          <path d="M20 6.2L31.8 13V27L20 33.8L8.2 27V13L20 6.2Z" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+          <!-- Three ascending architectural bars forming upward momentum -->
+          <rect x="12" y="22.5" width="4" height="6.5" rx="1.2" fill="#6B7F99" />
+          <rect x="18" y="17.5" width="4" height="11.5" rx="1.2" fill="#4F8BFF" />
+          <rect x="24" y="12.5" width="4" height="16.5" rx="1.2" fill="#D4AF37" />
+          <!-- Upward momentum arrow chevron -->
+          <path d="M12.5 18L19.8 12.2L26.5 9.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" />
+          <path d="M23.5 8.8L27.4 9.5L26.2 13.2" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="font-display font-bold text-lg tracking-tight text-midnight">Finamo</span>
+      </a>
+
+      <!-- Center: Desktop jump links -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#ebi-rule" class="hover:text-midnight transition-colors">EBI Rule</a>
+        <a href="#balance" class="hover:text-midnight transition-colors">Assets &amp; Liabilities</a>
+        <a href="#wisdom" class="hover:text-midnight transition-colors">Buffett Wisdom</a>
+        <a href="#tutorial" class="hover:text-midnight transition-colors">Finamo tutorial</a>
+      </div>
+
+      <!-- Right: Sign in + Get started -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button type="button" data-open-modal="signinModal" class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm font-semibold text-slate-700 hover:text-midnight hover:bg-slate-100 transition-colors">
+          Sign in
+        </button>
+        <button type="button" data-open-modal="startModal" class="px-4 sm:px-5 py-2 rounded-full text-sm font-semibold bg-midnight text-white hover:bg-slate-800 transition-all shadow-md hover:shadow-lg active:scale-95">
+          Get started
+        </button>
+        <!-- Mobile menu toggle -->
+        <button type="button" id="mobileMenuBtn" class="md:hidden p-2 rounded-full text-midnight hover:bg-slate-100 transition-colors" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden fixed top-20 inset-x-4 max-w-md mx-auto bg-white/95 backdrop-blur-xl text-midnight rounded-3xl shadow-2xl border border-white/80 p-4 z-50">
+      <div class="flex flex-col gap-1 text-sm font-semibold">
+        <a href="#ebi-rule" class="px-4 py-3 rounded-2xl hover:bg-slate-100 transition-colors">EBI Rule</a>
+        <a href="#balance" class="px-4 py-3 rounded-2xl hover:bg-slate-100 transition-colors">Assets &amp; Liabilities</a>
+        <a href="#wisdom" class="px-4 py-3 rounded-2xl hover:bg-slate-100 transition-colors">Buffett Wisdom</a>
+        <a href="#tutorial" class="px-4 py-3 rounded-2xl hover:bg-slate-100 transition-colors">Finamo tutorial</a>
+        <hr class="my-2 border-slate-200" />
+        <button type="button" data-open-modal="signinModal" class="text-left px-4 py-3 rounded-2xl hover:bg-slate-100 transition-colors">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="min-h-screen flex flex-col justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6 my-auto">
+
+        <!-- Left Column: Headline, Subtitle & CTAs -->
+        <div class="lg:col-span-5 text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-medium tracking-wider uppercase text-gold">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            Expense &middot; Budget &middot; Invest
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.08] tracking-tight text-white">
+            Let Money<br />
+            <span class="bg-gradient-to-r from-white via-slate-100 to-gold bg-clip-text text-transparent">Work For You</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg">
+            Master your Assets and Liabilities using the EBI Rule &mdash; Expense, Budget &amp; Invest. Become a financial pro, or get buried by unpaid bills.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button type="button" data-open-modal="startModal" class="px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base bg-gradient-to-r from-midnight via-slate-900 to-midnight text-white border border-gold/50 hover:border-gold shadow-[0_0_28px_rgba(212,175,55,0.22)] hover:shadow-[0_0_36px_rgba(212,175,55,0.38)] transition-all active:scale-95">
+              Get started
+            </button>
+            <button type="button" data-open-modal="tutorialModal" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base glass-pill text-white hover:bg-white/10 transition-all active:scale-95">
+              <span class="w-6 h-6 rounded-full bg-white text-midnight flex items-center justify-center shrink-0">
+                <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              Finamo tutorial
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Column: Glowing Circular Glass Play Trigger -->
+        <div class="lg:col-span-1 hidden lg:flex justify-center">
+          <button type="button" data-open-modal="tutorialModal" title="Open Finamo tutorial" aria-label="Play Finamo tutorial" class="w-16 h-16 rounded-full bg-white/90 text-midnight flex items-center justify-center play-pulse hover:scale-110 transition-transform duration-300 border border-white">
+            <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          </button>
+        </div>
+
+        <!-- Right Column: Interactive Dark Glassmorphic Wealth Dashboard Centerpiece (Zero Numbers!) -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+            <!-- Subtle top sheen -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-electric/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Dashboard Header -->
+            <div class="relative flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-slatecool font-semibold">Finamo Command</p>
+                <h2 id="dashTitle" class="font-display font-semibold text-lg text-white">Asset Growth Momentum</h2>
+              </div>
+              <span id="dashBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emeraldglow/15 text-emerald-300 border border-emeraldglow/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldglow"></span>
+                <span id="dashBadgeText">Growing</span>
+              </span>
+            </div>
+
+            <!-- Clickable Pill Tabs -->
+            <div class="relative flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Wealth Dashboard Views">
+              <button type="button" data-dash-tab="assets" class="dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-midnight shadow">Assets</button>
+              <button type="button" data-dash-tab="liabilities" class="dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10">Liabilities</button>
+              <button type="button" data-dash-tab="expense" class="dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10">Expense</button>
+              <button type="button" data-dash-tab="budget" class="dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10">Budget</button>
+              <button type="button" data-dash-tab="invest" class="dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10">Invest</button>
+            </div>
+
+            <!-- Abstract Glowing SVG Area Curve -->
+            <div class="relative rounded-2xl bg-obsidian/55 border border-white/10 p-4 mb-5">
+              <svg viewBox="0 0 420 140" class="w-full h-32 sm:h-36 overflow-visible" role="img" aria-label="Abstract momentum curve">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="gradTop" offset="0%" stop-color="#10B981" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle horizontal guide hairlines -->
+                <line x1="0" y1="35" x2="420" y2="35" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" />
+                <line x1="0" y1="75" x2="420" y2="75" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" />
+                <line x1="0" y1="115" x2="420" y2="115" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" />
+                <!-- Animated Area & Line -->
+                <path id="dashArea" class="smooth-svg" d="M0,115 C70,108 110,82 175,78 C240,74 285,42 350,30 C385,24 405,18 420,14 L420,140 L0,140 Z" fill="url(#areaGrad)" />
+                <path id="dashLine" class="smooth-svg" d="M0,115 C70,108 110,82 175,78 C240,74 285,42 350,30 C385,24 405,18 420,14" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+                <circle id="dashDot" class="smooth-svg" cx="420" cy="14" r="6" fill="#10B981" />
+                <circle id="dashDotGlow" class="smooth-svg" cx="420" cy="14" r="13" fill="#10B981" fill-opacity="0.25" />
+              </svg>
+            </div>
+
+            <!-- Lower Interactive Visuals: Donut Ring + Momentum Arc Gauge -->
+            <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Multi-segment Donut Ring -->
+              <div class="rounded-2xl bg-obsidian/45 border border-white/10 p-4 flex items-center gap-4">
+                <svg viewBox="0 0 100 100" class="w-20 h-20 shrink-0 -rotate-90">
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                  <circle id="donutSegA" class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="120 226" stroke-dashoffset="0" />
+                  <circle id="donutSegB" class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#4F8BFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="62 226" stroke-dashoffset="-130" />
+                  <circle id="donutSegC" class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#D4AF37" stroke-width="10" stroke-linecap="round" stroke-dasharray="30 226" stroke-dashoffset="-198" />
+                </svg>
+                <div class="space-y-1.5 min-w-0">
+                  <p class="text-xs font-semibold text-white">Focus Mix</p>
+                  <p id="donutLabel" class="text-xs text-slate-300 leading-snug">Emergency reserve, equity core &amp; cash flow.</p>
+                </div>
+              </div>
+
+              <!-- Health Momentum Arc Gauge -->
+              <div class="rounded-2xl bg-obsidian/45 border border-white/10 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-semibold text-white">Health Arc</p>
+                  <span id="arcStatus" class="text-[11px] font-semibold text-gold">Strong</span>
+                </div>
+                <svg viewBox="0 0 180 96" class="w-full h-16 mt-1">
+                  <path d="M 18 82 A 72 72 0 0 1 162 82" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round" />
+                  <path id="arcFill" class="smooth-svg" d="M 18 82 A 72 72 0 0 1 162 82" fill="none" stroke="#D4AF37" stroke-width="12" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="36" />
+                </svg>
+                <p id="arcCaption" class="text-[11px] text-slate-400">Disciplined habits keep risk low.</p>
+              </div>
+            </div>
+
+            <!-- Qualitative Status Chips -->
+            <div id="dashChips" class="relative flex flex-wrap gap-2 mt-4">
+              <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-slate-200">Compounding</span>
+              <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-slate-200">Protected</span>
+              <span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-slate-200">Liquid Reserve</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Glowing Scroll-Down Chevron Circle (NO Bottom Metric Row) -->
+      <div class="flex justify-center pt-10 lg:pt-8">
+        <a href="#ebi-rule" aria-label="Scroll to EBI Rule" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-gold hover:border-gold/50 transition-all hover:translate-y-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= EBI RULE SECTION ================= -->
+    <section id="ebi-rule" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-4">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-gold font-semibold">The Core System</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">The EBI Rule</h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Three disciplined habits separate calm wealth builders from people caught chasing overdue bills and surprise penalties.
         </p>
-        <div class="hero-actions">
-            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+      </div>
+
+      <!-- Three Glassmorphic Pillar Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Expense -->
+        <article class="glass-card rounded-3xl p-7 hover:-translate-y-1 transition-transform duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-electric mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h4m4 0h2M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Expense</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Capture every silent leak before it drains your cash flow. Spot recurring subscriptions, impulse spend, and due-date clusters in real time.
+          </p>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-electric/10 text-blue-300 border border-electric/20">Clarity Before Spend</span>
+        </article>
+
+        <!-- Budget -->
+        <article class="glass-card rounded-3xl p-7 hover:-translate-y-1 transition-transform duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Budget</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Give every incoming currency a clear assignment before bills arrive. Proactive alerts prevent late fees, missed EMIs, and rollover stress.
+          </p>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gold/10 text-amber-200 border border-gold/25">Zero Missed Deadlines</span>
+        </article>
+
+        <!-- Invest -->
+        <article class="glass-card rounded-3xl p-7 hover:-translate-y-1 transition-transform duration-300 group">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/30 flex items-center justify-center text-emeraldglow mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Invest</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Channel disciplined surplus into assets that compound while you sleep. Turn short-term restraint into long-term financial independence.
+          </p>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emeraldglow/10 text-emerald-300 border border-emeraldglow/25">Compounding Assets</span>
+        </article>
+      </div>
+
+      <!-- Segmented Comparison Toggle: Finamo Pro Mode vs Buried in Bills Mode -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Choose Your Trajectory</h3>
+            <p class="text-sm text-slate-400 mt-1">Toggle between proactive EBI mastery and reactive bill stress.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-full bg-obsidian/70 border border-white/10 self-start">
+            <button type="button" id="btnProMode" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-emeraldglow text-obsidian shadow">Finamo Pro Mode</button>
+            <button type="button" id="btnBillMode" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">Buried in Bills Mode</button>
+          </div>
         </div>
-    </div>
-    <div class="hero-visual">
-        <div class="mock-card">
-            <div class="mock-card-header">
-                <span class="mock-label">March 2026</span>
-                <span class="mock-total">₹12,450</span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Animated Trajectory SVG -->
+          <div class="lg:col-span-7 rounded-2xl bg-obsidian/55 border border-white/10 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span id="trajLabel" class="text-xs uppercase tracking-widest font-semibold text-emerald-300">Upward Wealth Momentum</span>
+              <span id="trajTag" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emeraldglow/15 text-emerald-300 border border-emeraldglow/30">In Control</span>
             </div>
-            <div class="mock-bars">
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Bills</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar" style="width: 72%"></div>
-                    </div>
-                    <span class="mock-amt">₹4,500</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Food</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-2" style="width: 52%"></div>
-                    </div>
-                    <span class="mock-amt">₹3,200</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Health</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-3" style="width: 33%"></div>
-                    </div>
-                    <span class="mock-amt">₹2,050</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Transport</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-4" style="width: 28%"></div>
-                    </div>
-                    <span class="mock-amt">₹1,800</span>
-                </div>
+            <svg viewBox="0 0 460 150" class="w-full h-36 sm:h-44 overflow-visible">
+              <defs>
+                <linearGradient id="trajGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="trajStop" offset="0%" stop-color="#10B981" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path id="trajArea" class="smooth-svg" d="M0,128 C90,118 150,96 225,78 C300,60 365,30 460,12 L460,150 L0,150 Z" fill="url(#trajGrad)" />
+              <path id="trajLine" class="smooth-svg" d="M0,128 C90,118 150,96 225,78 C300,60 365,30 460,12" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Qualitative Checklist -->
+          <div id="trajList" class="lg:col-span-5 space-y-4">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASSETS & LIABILITIES BALANCE PLAYGROUND ================= -->
+    <section id="balance" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-electric font-semibold">Interactive Balance</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">Assets vs. Liabilities</h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Tap items on either side to see how daily choices tilt your balance beam toward freedom or bill risk.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <!-- Animated SVG Balance Beam -->
+        <div class="rounded-2xl bg-obsidian/55 border border-white/10 p-6 mb-8 flex flex-col items-center">
+          <div class="flex items-center justify-between w-full max-w-md mb-2 text-xs font-semibold uppercase tracking-wider">
+            <span class="text-emerald-300">Assets</span>
+            <span id="balanceVerdict" class="px-3 py-1 rounded-full bg-white/10 text-gold border border-gold/30">Balanced Start</span>
+            <span class="text-rose-300">Liabilities</span>
+          </div>
+
+          <svg viewBox="0 0 360 110" class="w-full max-w-md h-24 sm:h-28 overflow-visible">
+            <!-- Base pivot triangle -->
+            <polygon points="180,62 162,98 198,98" fill="#0D1B2A" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+            <rect x="135" y="96" width="90" height="6" rx="3" fill="rgba(255,255,255,0.16)" />
+            <!-- Rotating Beam -->
+            <g id="balanceBeam" style="transform: rotate(0deg);">
+              <rect x="35" y="54" width="290" height="8" rx="4" fill="url(#beamGrad)" />
+              <circle cx="52" cy="40" r="14" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2" />
+              <circle cx="308" cy="40" r="14" fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="2" />
+            </g>
+            <circle cx="180" cy="58" r="6" fill="#D4AF37" />
+            <defs>
+              <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#F43F5E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Two-Column Toggle Chips -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Assets Column -->
+          <div class="rounded-2xl bg-obsidian/40 border border-emeraldglow/20 p-5">
+            <h3 class="font-display font-semibold text-lg text-emerald-300 mb-4">Add Strength (Assets)</h3>
+            <div class="flex flex-wrap gap-2.5" id="assetChips">
+              <button type="button" data-side="asset" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-emeraldglow/20 border-emeraldglow text-white">Emergency Reserve</button>
+              <button type="button" data-side="asset" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-emeraldglow/50">Index Portfolio</button>
+              <button type="button" data-side="asset" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-emeraldglow/50">Skill Capital</button>
+              <button type="button" data-side="asset" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-emeraldglow/50">Appreciating Property</button>
+              <button type="button" data-side="asset" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-emeraldglow/50">Debt-Free Cash Flow</button>
             </div>
-        </div>
-    </div>
-</section>
+          </div>
 
-<section class="features">
-    <div class="features-inner">
-        <div class="feature-card">
-            <div class="feature-icon">₹</div>
-            <h3 class="feature-title">Log expenses instantly</h3>
-            <p class="feature-body">Add any expense in seconds. Category, amount, date, description — all in one simple form.</p>
+          <!-- Liabilities Column -->
+          <div class="rounded-2xl bg-obsidian/40 border border-rose-500/20 p-5">
+            <h3 class="font-display font-semibold text-lg text-rose-300 mb-4">Spot Risk (Liabilities)</h3>
+            <div class="flex flex-wrap gap-2.5" id="liabilityChips">
+              <button type="button" data-side="liability" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-rose-500/20 border-rose-400 text-white">Credit Card Carryover</button>
+              <button type="button" data-side="liability" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-rose-400/50">Overdue Utility Bills</button>
+              <button type="button" data-side="liability" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-rose-400/50">Impulse Subscriptions</button>
+              <button type="button" data-side="liability" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-rose-400/50">Unplanned EMIs</button>
+              <button type="button" data-side="liability" class="bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-rose-400/50">Late-Fee Penalties</button>
+            </div>
+          </div>
         </div>
-        <div class="feature-card">
-            <div class="feature-icon">◎</div>
-            <h3 class="feature-title">Understand your patterns</h3>
-            <p class="feature-body">See exactly where your money goes with category breakdowns and monthly summaries.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">◷</div>
-            <h3 class="feature-title">Filter by time period</h3>
-            <p class="feature-body">View your spending for any date range — last week, last month, or a custom period.</p>
-        </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<section class="cta-section">
-    <div class="cta-inner">
-        <h2 class="cta-title">Ready to take control?</h2>
-        <p class="cta-body">Join thousands of people who track their expenses with Finamo.</p>
-        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-    </div>
-</section>
+    <!-- ================= WARREN BUFFETT WISDOM ================= -->
+    <section id="wisdom" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="glass-card rounded-[2rem] p-8 sm:p-12 lg:p-14 border border-gold/30 relative overflow-hidden text-center">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
 
-{% endblock %}
+        <span class="relative inline-flex items-center px-3.5 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-gold font-semibold mb-6">
+          Financial Intelligence
+        </span>
+
+        <blockquote class="relative font-display font-bold text-2xl sm:text-4xl lg:text-[2.6rem] leading-tight text-white max-w-3xl mx-auto">
+          &ldquo;Risk comes from not knowing what you&rsquo;re doing.&rdquo;
+        </blockquote>
+        <p class="relative text-sm sm:text-base text-gold mt-5 font-medium">
+          &mdash; Warren Buffett &middot; Berkshire Hathaway Annual Meeting, 2007
+        </p>
+
+        <div class="relative mt-8 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-5 py-3 rounded-2xl bg-obsidian/60 border border-white/12 max-w-2xl">
+          <span class="text-gold text-xs uppercase tracking-wider font-semibold shrink-0">More Wisdom</span>
+          <span class="text-slate-200 text-xs sm:text-sm italic">&ldquo;The most important investment you can make is in yourself.&rdquo;</span>
+          <span class="text-slate-400 text-xs shrink-0">(2008)</span>
+        </div>
+
+        <p class="relative text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mt-7">
+          Finamo replaces guesswork with everyday financial clarity&mdash;helping you understand your Assets, tame Liabilities, and run the EBI Rule with calm confidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FINAMO TUTORIAL SHOWCASE ================= -->
+    <section id="tutorial" class="py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="glass-card rounded-[2rem] p-7 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center px-3.5 py-1 rounded-full glass-pill text-xs uppercase tracking-widest text-gold font-semibold">
+              Guided Walkthrough
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Watch the [Finamo tutorial]</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Explore a clean chapter-by-chapter tour showing how Finamo helps you log daily expenses, shield upcoming bills, and build lasting assets.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" data-open-tutorial-chapter="expense" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-white hover:border-electric transition-colors">Track Expenses</button>
+              <button type="button" data-open-tutorial-chapter="budget" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-white hover:border-gold transition-colors">Plan Budgets</button>
+              <button type="button" data-open-tutorial-chapter="invest" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-white hover:border-emeraldglow transition-colors">Grow Assets</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <button type="button" data-open-modal="tutorialModal" class="w-full group relative rounded-3xl aspect-video bg-obsidian/80 border border-white/15 overflow-hidden flex flex-col items-center justify-center p-6 hover:border-gold/50 transition-all shadow-2xl">
+              <div class="absolute inset-0 bg-gradient-to-tr from-electric/15 via-transparent to-gold/15 opacity-70 group-hover:opacity-100 transition-opacity"></div>
+              <div class="relative w-20 h-20 rounded-full bg-white text-midnight flex items-center justify-center play-pulse group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </div>
+              <span class="relative mt-5 font-display font-semibold text-base sm:text-lg text-white tracking-wide">[Finamo tutorial]</span>
+              <span class="relative text-xs text-slate-400 mt-1">Interactive walkthrough preview</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING CTA ================= -->
+    <section class="py-16 sm:py-24 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="glass-card rounded-[2rem] p-8 sm:p-14 text-center relative overflow-hidden">
+        <div class="absolute -bottom-24 right-0 w-72 h-72 bg-emeraldglow/12 rounded-full blur-3xl pointer-events-none"></div>
+        <h2 class="relative font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+          Let Money Work For You &mdash;<br class="hidden sm:inline" /> Start Mastering EBI Today
+        </h2>
+        <p class="relative text-slate-300 text-base sm:text-lg max-w-xl mx-auto mt-4">
+          Build calm visibility over your Assets, stop Liabilities before they snowball, and move forward with clarity.
+        </p>
+        <div class="relative mt-8 flex justify-center">
+          <button type="button" data-open-modal="startModal" class="px-8 py-4 rounded-full font-semibold text-base bg-white text-midnight hover:bg-gold hover:text-obsidian transition-all shadow-[0_14px_40px_rgba(255,255,255,0.16)] active:scale-95">
+            Get started
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MINIMAL FOOTER ================= -->
+  <footer class="relative z-10 border-t border-white/10 py-10 px-5 sm:px-8 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Finamo logo">
+          <path d="M20 2.5L35 11.2V28.8L20 37.5L5 28.8V11.2L20 2.5Z" fill="#0D1B2A" stroke="#6B7F99" stroke-width="1.5" />
+          <rect x="12" y="22.5" width="4" height="6.5" rx="1.2" fill="#6B7F99" />
+          <rect x="18" y="17.5" width="4" height="11.5" rx="1.2" fill="#4F8BFF" />
+          <rect x="24" y="12.5" width="4" height="16.5" rx="1.2" fill="#D4AF37" />
+          <path d="M12.5 18L19.8 12.2L26.5 9.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <p class="font-display font-bold text-white leading-none">Finamo</p>
+          <p class="text-xs text-slate-400 mt-1">Let Money Work For You</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400">
+        <a href="#ebi-rule" class="hover:text-white transition-colors">EBI Rule</a>
+        <a href="#balance" class="hover:text-white transition-colors">Assets &amp; Liabilities</a>
+        <a href="#wisdom" class="hover:text-white transition-colors">Buffett Wisdom</a>
+        <button type="button" data-open-modal="tutorialModal" class="hover:text-white transition-colors">Finamo tutorial</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Sign In Modal -->
+  <div id="signinModal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+    <div class="modal-panel glass-card w-full max-w-md rounded-3xl p-7 relative">
+      <button type="button" data-close-modal class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h3 id="signinTitle" class="font-display font-bold text-2xl text-white">Welcome back</h3>
+      <p class="text-sm text-slate-400 mt-1 mb-6">Sign in to review your Assets, Liabilities, and EBI progress.</p>
+      <form id="signinForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5" for="signinEmail">Email</label>
+          <input id="signinEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5" for="signinPass">Password</label>
+          <input id="signinPass" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full font-semibold text-sm bg-white text-midnight hover:bg-gold transition-colors">Sign in</button>
+      </form>
+      <p id="signinFeedback" class="hidden mt-4 text-xs text-emerald-300 text-center">Signed in preview ready.</p>
+    </div>
+  </div>
+
+  <!-- Get Started / Onboarding Preview Modal -->
+  <div id="startModal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="modal-panel glass-card w-full max-w-md rounded-3xl p-7 relative">
+      <button type="button" data-close-modal class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h3 id="startTitle" class="font-display font-bold text-2xl text-white">Begin with Finamo</h3>
+      <p class="text-sm text-slate-400 mt-1 mb-5">Pick your first EBI focus and get started in moments.</p>
+      <form id="startForm" class="space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="focus" value="Expense" class="sr-only peer" checked />
+            <span class="inline-block px-4 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-300 peer-checked:bg-electric peer-checked:text-obsidian peer-checked:border-electric transition-all">Expense</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="focus" value="Budget" class="sr-only peer" />
+            <span class="inline-block px-4 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-300 peer-checked:bg-gold peer-checked:text-obsidian peer-checked:border-gold transition-all">Budget</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="focus" value="Invest" class="sr-only peer" />
+            <span class="inline-block px-4 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-300 peer-checked:bg-emeraldglow peer-checked:text-obsidian peer-checked:border-emeraldglow transition-all">Invest</span>
+          </label>
+        </div>
+        <input id="startEmail" type="email" required placeholder="Your email address" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
+        <button type="submit" class="w-full py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-gold to-amber-300 text-obsidian hover:brightness-110 transition-all">Create free workspace</button>
+      </form>
+      <p id="startFeedback" class="hidden mt-4 text-xs text-emerald-300 text-center">Workspace invitation queued for your chosen focus.</p>
+    </div>
+  </div>
+
+  <!-- Interactive [Finamo tutorial] Modal Player -->
+  <div id="tutorialModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
+    <div class="modal-panel glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <button type="button" data-close-modal class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close tutorial modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-3 mb-5 pr-8">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gold/15 text-gold border border-gold/30">[Finamo tutorial]</span>
+        <h3 id="tutorialModalTitle" class="font-display font-bold text-xl sm:text-2xl text-white">Interactive Storyboard</h3>
+      </div>
+
+      <!--
+        TIP: To embed your real YouTube video later, replace the storyboard container below with:
+        <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Finamo tutorial" allowfullscreen></iframe>
+      -->
+      <div id="tutorialStage" data-youtube-embed="" class="rounded-2xl bg-obsidian/80 border border-white/12 p-6 sm:p-10 min-h-[240px] flex flex-col justify-between relative overflow-hidden">
+        <div class="space-y-3 relative z-10">
+          <span id="storyTag" class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-blue-300 border border-electric/30">Track Expenses</span>
+          <h4 id="storyHeading" class="font-display font-bold text-2xl sm:text-3xl text-white">Spot every silent leak early.</h4>
+          <p id="storyCopy" class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+            Log daily spending effortlessly and reveal recurring subscriptions before they quietly become liabilities.
+          </p>
+        </div>
+
+        <!-- Progress bar & playback controls -->
+        <div class="relative z-10 mt-8 space-y-4">
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="storyBar" class="h-full bg-gradient-to-r from-electric via-gold to-emeraldglow w-0"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-story-chapter="expense" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-midnight">Track Expenses</button>
+              <button type="button" data-story-chapter="budget" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">Plan Budgets</button>
+              <button type="button" data-story-chapter="invest" class="story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">Grow Assets</button>
+            </div>
+            <button type="button" id="storyToggleBtn" class="px-4 py-1.5 rounded-full text-xs font-semibold border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition-colors">Pause</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- 1. Floating Currency Bubbles (ZERO numbers anywhere) ----------
+    (function initCurrencyBubbles() {
+      const container = document.getElementById('bubbleField');
+      if (!container) return;
+      const symbols = ['₹', '$', '€', '£', '¥'];
+      const presets = [
+        { left: '6%', size: 58, dur: 22, delay: -2, blur: 0.5, op: 0.45, drift: '28px' },
+        { left: '16%', size: 84, dur: 28, delay: -12, blur: 2, op: 0.32, drift: '-22px' },
+        { left: '28%', size: 48, dur: 19, delay: -7, blur: 0, op: 0.52, drift: '18px' },
+        { left: '41%', size: 70, dur: 25, delay: -15, blur: 1.5, op: 0.34, drift: '-30px' },
+        { left: '54%', size: 52, dur: 21, delay: -4, blur: 0.5, op: 0.46, drift: '24px' },
+        { left: '66%', size: 92, dur: 31, delay: -18, blur: 2.5, op: 0.28, drift: '-20px' },
+        { left: '77%', size: 56, dur: 20, delay: -9, blur: 0, op: 0.5, drift: '26px' },
+        { left: '88%', size: 76, dur: 27, delay: -1, blur: 1.5, op: 0.36, drift: '-26px' },
+        { left: '12%', size: 44, dur: 23, delay: -16, blur: 0.8, op: 0.4, drift: '20px' },
+        { left: '48%', size: 64, dur: 26, delay: -20, blur: 1.8, op: 0.3, drift: '-16px' },
+        { left: '72%', size: 46, dur: 18, delay: -11, blur: 0, op: 0.48, drift: '22px' },
+        { left: '93%', size: 60, dur: 24, delay: -6, blur: 1, op: 0.38, drift: '-18px' },
+      ];
+
+      presets.forEach((p, idx) => {
+        const el = document.createElement('div');
+        el.className = 'currency-bubble font-display font-semibold';
+        el.textContent = symbols[idx % symbols.length];
+        el.style.left = p.left;
+        el.style.width = `${p.size}px`;
+        el.style.height = `${p.size}px`;
+        el.style.fontSize = `${Math.round(p.size * 0.42)}px`;
+        el.style.animationDuration = `${p.dur}s`;
+        el.style.animationDelay = `${p.delay}s`;
+        el.style.filter = `blur(${p.blur}px)`;
+        el.style.setProperty('--bubble-opacity', p.op);
+        el.style.setProperty('--drift-x', p.drift);
+        container.appendChild(el);
+      });
+    })();
+
+    // ---------- 2. Hero Interactive Dashboard Tabs (Zero numbers/percentages) ----------
+    const dashData = {
+      assets: {
+        title: 'Asset Growth Momentum',
+        badge: 'Growing',
+        badgeClass: 'bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30',
+        dotColor: 'bg-emeraldglow',
+        stroke: '#10B981',
+        line: 'M0,115 C70,108 110,82 175,78 C240,74 285,42 350,30 C385,24 405,18 420,14',
+        area: 'M0,115 C70,108 110,82 175,78 C240,74 285,42 350,30 C385,24 405,18 420,14 L420,140 L0,140 Z',
+        cx: 420, cy: 14,
+        segA: '124 226', segB: '60 226', segC: '28 226',
+        donutLabel: 'Emergency reserve, equity core & cash flow.',
+        arcStatus: 'Strong', arcOffset: '32', arcColor: '#10B981',
+        arcCaption: 'Assets steadily outweigh short-term obligations.',
+        chips: ['Compounding', 'Protected', 'Liquid Reserve'],
+      },
+      liabilities: {
+        title: 'Liability Watch & Control',
+        badge: 'Watch Bills',
+        badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        dotColor: 'bg-rose-400',
+        stroke: '#F43F5E',
+        line: 'M0,44 C70,50 115,72 180,68 C245,64 295,94 355,98 C385,100 405,108 420,112',
+        area: 'M0,44 C70,50 115,72 180,68 C245,64 295,94 355,98 C385,100 405,108 420,112 L420,140 L0,140 Z',
+        cx: 420, cy: 112,
+        segA: '70 226', segB: '92 226', segC: '44 226',
+        donutLabel: 'Prioritize clearing carryover & due alerts.',
+        arcStatus: 'Reducing', arcOffset: '108', arcColor: '#F43F5E',
+        arcCaption: 'Early payoff shields you from compounding penalties.',
+        chips: ['Watch Bills', 'Clear Carryover', 'Protect Credit'],
+      },
+      expense: {
+        title: 'Daily Expense Visibility',
+        badge: 'Controlled',
+        badgeClass: 'bg-electric/15 text-blue-300 border-electric/30',
+        dotColor: 'bg-electric',
+        stroke: '#4F8BFF',
+        line: 'M0,76 C65,68 125,88 190,74 C255,60 315,78 370,66 C395,62 410,60 420,58',
+        area: 'M0,76 C65,68 125,88 190,74 C255,60 315,78 370,66 C395,62 410,60 420,58 L420,140 L0,140 Z',
+        cx: 420, cy: 58,
+        segA: '96 226', segB: '76 226', segC: '40 226',
+        donutLabel: 'Essentials, recurring bills & mindful lifestyle.',
+        arcStatus: 'Steady', arcOffset: '68', arcColor: '#4F8BFF',
+        arcCaption: 'Recurring leaks surfaced before month end.',
+        chips: ['Controlled', 'Tracked Daily', 'Leak-Free'],
+      },
+      budget: {
+        title: 'Proactive Budget Blueprint',
+        badge: 'Balanced',
+        badgeClass: 'bg-gold/15 text-amber-200 border-gold/30',
+        dotColor: 'bg-gold',
+        stroke: '#D4AF37',
+        line: 'M0,90 C75,86 140,76 210,72 C280,68 345,58 420,48',
+        area: 'M0,90 C75,86 140,76 210,72 C280,68 345,58 420,48 L420,140 L0,140 Z',
+        cx: 420, cy: 48,
+        segA: '110 226', segB: '56 226', segC: '48 226',
+        donutLabel: 'Upcoming bills reserved cleanly ahead of time.',
+        arcStatus: 'Aligned', arcOffset: '48', arcColor: '#D4AF37',
+        arcCaption: 'Every commitment assigned a dedicated lane.',
+        chips: ['Balanced', 'Alert Ready', 'Bill-Proof'],
+      },
+      invest: {
+        title: 'Long-Term Invest Curve',
+        badge: 'Compounding',
+        badgeClass: 'bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30',
+        dotColor: 'bg-emeraldglow',
+        stroke: '#10B981',
+        line: 'M0,124 C80,120 150,104 220,86 C295,66 360,34 420,10',
+        area: 'M0,124 C80,120 150,104 220,86 C295,66 360,34 420,10 L420,140 L0,140 Z',
+        cx: 420, cy: 10,
+        segA: '138 226', segB: '48 226', segC: '24 226',
+        donutLabel: 'Diversified long-horizon compounding focus.',
+        arcStatus: 'Thriving', arcOffset: '22', arcColor: '#10B981',
+        arcCaption: 'Consistent habits let money work quietly for you.',
+        chips: ['Compounding', 'Patient Capital', 'Future Ready'],
+      },
+    };
+
+    document.querySelectorAll('.dash-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-dash-tab');
+        const d = dashData[key];
+        if (!d) return;
+
+        document.querySelectorAll('.dash-tab').forEach((b) => {
+          b.className = 'dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10';
+        });
+        btn.className = 'dash-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-midnight shadow';
+
+        document.getElementById('dashTitle').textContent = d.title;
+        document.getElementById('dashBadgeText').textContent = d.badge;
+        document.getElementById('dashBadge').className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${d.badgeClass}`;
+        document.getElementById('dashLine').setAttribute('d', d.line);
+        document.getElementById('dashLine').setAttribute('stroke', d.stroke);
+        document.getElementById('dashArea').setAttribute('d', d.area);
+        document.getElementById('gradTop').setAttribute('stop-color', d.stroke);
+        document.getElementById('dashDot').setAttribute('cx', d.cx);
+        document.getElementById('dashDot').setAttribute('cy', d.cy);
+        document.getElementById('dashDot').setAttribute('fill', d.stroke);
+        document.getElementById('dashDotGlow').setAttribute('cx', d.cx);
+        document.getElementById('dashDotGlow').setAttribute('cy', d.cy);
+        document.getElementById('dashDotGlow').setAttribute('fill', d.stroke);
+        document.getElementById('donutSegA').setAttribute('stroke-dasharray', d.segA);
+        document.getElementById('donutSegB').setAttribute('stroke-dasharray', d.segB);
+        document.getElementById('donutSegC').setAttribute('stroke-dasharray', d.segC);
+        document.getElementById('donutLabel').textContent = d.donutLabel;
+        document.getElementById('arcStatus').textContent = d.arcStatus;
+        document.getElementById('arcStatus').style.color = d.arcColor;
+        document.getElementById('arcFill').setAttribute('stroke-dashoffset', d.arcOffset);
+        document.getElementById('arcFill').setAttribute('stroke', d.arcColor);
+        document.getElementById('arcCaption').textContent = d.arcCaption;
+
+        const chipsWrap = document.getElementById('dashChips');
+        chipsWrap.innerHTML = d.chips
+          .map((c) => `<span class="px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-slate-200">${c}</span>`)
+          .join('');
+      });
+    });
+
+    // ---------- 3. EBI Mode Comparison Toggle ----------
+    const btnPro = document.getElementById('btnProMode');
+    const btnBill = document.getElementById('btnBillMode');
+    const trajList = document.getElementById('trajList');
+
+    const proItems = [
+      { title: 'Proactive bill alerts', desc: 'Know what is due long before a deadline turns into a penalty.' },
+      { title: 'Calm surplus investing', desc: 'Consistent budgeting frees capital for appreciating assets.' },
+      { title: 'Zero late-fee surprises', desc: 'Clear asset-to-liability visibility removes reactive panic.' },
+    ];
+    const billItems = [
+      { title: 'Mounting late notices', desc: 'Unplanned expenses quietly snowball into overdue penalties.' },
+      { title: 'Surprise liabilities', desc: 'Rolling balances and forgotten subscriptions erode cash flow.' },
+      { title: 'Constant financial stress', desc: 'Chasing bills leaves zero energy for investing or growth.' },
+    ];
+
+    function setTrajectoryMode(mode) {
+      const isPro = mode === 'pro';
+      btnPro.className = isPro
+        ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-emeraldglow text-obsidian shadow'
+        : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      btnBill.className = !isPro
+        ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-rose-500 text-white shadow'
+        : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+
+      const color = isPro ? '#10B981' : '#F43F5E';
+      const line = isPro
+        ? 'M0,128 C90,118 150,96 225,78 C300,60 365,30 460,12'
+        : 'M0,26 C85,34 155,66 235,84 C315,102 385,126 460,136';
+      const area = `${line} L460,150 L0,150 Z`;
+
+      document.getElementById('trajLabel').textContent = isPro ? 'Upward Wealth Momentum' : 'Downward Bill Pressure';
+      document.getElementById('trajLabel').className = `text-xs uppercase tracking-widest font-semibold ${isPro ? 'text-emerald-300' : 'text-rose-300'}`;
+      document.getElementById('trajTag').textContent = isPro ? 'In Control' : 'High Stress';
+      document.getElementById('trajTag').className = `px-2.5 py-1 rounded-full text-[11px] font-semibold border ${isPro ? 'bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30'}`;
+      document.getElementById('trajStop').setAttribute('stop-color', color);
+      document.getElementById('trajLine').setAttribute('stroke', color);
+      document.getElementById('trajLine').setAttribute('d', line);
+      document.getElementById('trajArea').setAttribute('d', area);
+
+      const list = isPro ? proItems : billItems;
+      const dotBg = isPro ? 'bg-emeraldglow/20 text-emerald-300 border-emeraldglow/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+      trajList.innerHTML = list
+        .map(
+          (item) => `
+          <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-obsidian/45 border border-white/10">
+            <span class="w-6 h-6 rounded-full border ${dotBg} flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                ${isPro ? '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />' : '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />'}
+              </svg>
+            </span>
+            <div>
+              <p class="text-sm font-semibold text-white">${item.title}</p>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+    btnPro.addEventListener('click', () => setTrajectoryMode('pro'));
+    btnBill.addEventListener('click', () => setTrajectoryMode('bill'));
+    setTrajectoryMode('pro');
+
+    // ---------- 4. Interactive Assets & Liabilities Balance Playground ----------
+    const beam = document.getElementById('balanceBeam');
+    const verdict = document.getElementById('balanceVerdict');
+
+    function updateBalance() {
+      const assets = document.querySelectorAll('#assetChips .bal-chip.active-asset').length;
+      const liabilities = document.querySelectorAll('#liabilityChips .bal-chip.active-liability').length;
+      const diff = liabilities - assets;
+      const clamped = Math.max(-14, Math.min(14, diff * 4.5));
+      beam.style.transform = `rotate(${clamped}deg)`;
+
+      if (assets > liabilities) {
+        verdict.textContent = 'Asset-Driven Freedom';
+        verdict.className = 'px-3 py-1 rounded-full bg-emeraldglow/20 text-emerald-300 border border-emeraldglow/40 text-xs font-semibold';
+      } else if (liabilities > assets) {
+        verdict.textContent = 'Liability Bill Risk';
+        verdict.className = 'px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-semibold';
+      } else {
+        verdict.textContent = 'Balanced Start';
+        verdict.className = 'px-3 py-1 rounded-full bg-white/10 text-gold border border-gold/30 text-xs font-semibold';
+      }
+    }
+
+    // Seed initial active classes matching HTML
+    document.querySelector('#assetChips .bal-chip').classList.add('active-asset');
+    document.querySelector('#liabilityChips .bal-chip').classList.add('active-liability');
+
+    document.querySelectorAll('.bal-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const isAsset = chip.getAttribute('data-side') === 'asset';
+        if (isAsset) {
+          const active = chip.classList.toggle('active-asset');
+          chip.className = active
+            ? 'bal-chip active-asset px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-emeraldglow/20 border-emeraldglow text-white'
+            : 'bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-emeraldglow/50';
+        } else {
+          const active = chip.classList.toggle('active-liability');
+          chip.className = active
+            ? 'bal-chip active-liability px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-rose-500/20 border-rose-400 text-white'
+            : 'bal-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white/5 border-white/15 text-slate-300 hover:border-rose-400/50';
+        }
+        updateBalance();
+      });
+    });
+
+    // ---------- 5. Modals, Mobile Menu & Escape Handling ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a, button').forEach((el) =>
+      el.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+    );
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('open');
+      if (id === 'tutorialModal') startStory(currentChapter);
+    }
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      stopStoryTimer();
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) =>
+      btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-modal')))
+    );
+    document.querySelectorAll('[data-close-modal]').forEach((btn) =>
+      btn.addEventListener('click', closeAllModals)
+    );
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) =>
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      })
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    // Forms preview feedback (no alerts)
+    document.getElementById('signinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('signinFeedback').classList.remove('hidden');
+    });
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('startFeedback').classList.remove('hidden');
+    });
+
+    // ---------- 6. Interactive [Finamo tutorial] Storyboard ----------
+    const chapters = {
+      expense: {
+        tag: 'Track Expenses',
+        tagClass: 'bg-electric/15 text-blue-300 border-electric/30',
+        heading: 'Spot every silent leak early.',
+        copy: 'Log daily spending effortlessly and reveal recurring subscriptions before they quietly become liabilities.',
+        next: 'budget',
+      },
+      budget: {
+        tag: 'Plan Budgets',
+        tagClass: 'bg-gold/15 text-amber-200 border-gold/30',
+        heading: 'Shield every upcoming bill.',
+        copy: 'Assign every incoming currency a clear lane so due dates, utilities, and commitments never catch you off guard.',
+        next: 'invest',
+      },
+      invest: {
+        tag: 'Grow Assets',
+        tagClass: 'bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30',
+        heading: 'Let Money Work For You.',
+        copy: 'Direct disciplined surplus into long-term compounding assets and tilt your balance sheet toward lasting freedom.',
+        next: 'expense',
+      },
+    };
+
+    let currentChapter = 'expense';
+    let isPlaying = true;
+    let storyTimer = null;
+    const storyBar = document.getElementById('storyBar');
+    const storyToggleBtn = document.getElementById('storyToggleBtn');
+
+    function stopStoryTimer() {
+      clearTimeout(storyTimer);
+      storyBar.classList.remove('progress-running');
+      storyBar.style.animationDuration = '';
+    }
+
+    function renderChapter(key) {
+      currentChapter = key;
+      const c = chapters[key];
+      document.getElementById('storyTag').textContent = c.tag;
+      document.getElementById('storyTag').className = `inline-flex px-3 py-1 rounded-full text-xs font-semibold border ${c.tagClass}`;
+      document.getElementById('storyHeading').textContent = c.heading;
+      document.getElementById('storyCopy').textContent = c.copy;
+
+      document.querySelectorAll('.story-btn').forEach((b) => {
+        const active = b.getAttribute('data-story-chapter') === key;
+        b.className = active
+          ? 'story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-midnight'
+          : 'story-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20';
+      });
+    }
+
+    function startStory(key) {
+      renderChapter(key);
+      stopStoryTimer();
+      isPlaying = true;
+      storyToggleBtn.textContent = 'Pause';
+      void storyBar.offsetWidth;
+      storyBar.style.animationDuration = '5.2s';
+      storyBar.classList.add('progress-running');
+      storyTimer = setTimeout(() => {
+        if (document.getElementById('tutorialModal').classList.contains('open') && isPlaying) {
+          startStory(chapters[key].next);
+        }
+      }, 5200);
+    }
+
+    document.querySelectorAll('.story-btn').forEach((btn) =>
+      btn.addEventListener('click', () => startStory(btn.getAttribute('data-story-chapter')))
+    );
+    document.querySelectorAll('[data-open-tutorial-chapter]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        currentChapter = btn.getAttribute('data-open-tutorial-chapter');
+        openModal('tutorialModal');
+      })
+    );
+    storyToggleBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        isPlaying = false;
+        stopStoryTimer();
+        storyToggleBtn.textContent = 'Play';
+      } else {
+        startStory(currentChapter);
+      }
+    });
+  </script>
+</body>
+</html>
