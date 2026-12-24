@@ -7,9 +7,10 @@ client = TestClient(app)
 
 def test_html_pages_and_static_assets():
     for path, expected in [
-        ("/", "Finamo"),
+        ("/", 'href="/terms"'),
         ("/register", "Create your account"),
         ("/login", "Welcome back"),
+        ("/terms", "Acceptance of Terms"),
     ]:
         res = client.get(path)
         assert res.status_code == 200
@@ -20,6 +21,10 @@ def test_html_pages_and_static_assets():
 
     assert client.get("/static/css/style.css").status_code == 200
     assert client.get("/static/js/main.js").status_code == 200
+
+    terms_html = client.get("/terms").text
+    assert "Confidential — Company &amp; User" in terms_html
+    assert "I accept and Agreed To Proceed with Conditions" in terms_html
 
 
 def test_placeholder_routes_and_validation():

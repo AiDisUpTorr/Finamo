@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — Finamo{% endblock %}
+
+{% block head %}
+<style>
+    .terms-backdrop {
+        background:
+            radial-gradient(circle at 15% 18%, rgba(26, 71, 42, 0.18), transparent 42%),
+            radial-gradient(circle at 85% 45%, rgba(193, 127, 36, 0.16), transparent 45%),
+            radial-gradient(circle at 25% 85%, rgba(26, 71, 42, 0.14), transparent 45%);
+        padding: 4rem 2rem 5rem;
+    }
+
+    .terms-container {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.35rem;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.48);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: var(--radius-md);
+        box-shadow: 0 8px 32px rgba(15, 15, 15, 0.07);
+        padding: 1.75rem 2rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .glass-card.is-checked {
+        border-color: rgba(26, 71, 42, 0.45);
+        box-shadow: 0 10px 32px rgba(26, 71, 42, 0.11);
+    }
+
+    .condition-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .condition-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .badge-important,
+    .badge-confidential {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .badge-important {
+        background: rgba(193, 127, 36, 0.18);
+        color: #8a5610;
+        border: 1px solid rgba(193, 127, 36, 0.35);
+    }
+
+    .badge-confidential {
+        background: rgba(26, 71, 42, 0.14);
+        color: var(--accent);
+        border: 1px solid rgba(26, 71, 42, 0.3);
+    }
+
+    .round-tick {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        border-radius: 50%;
+        border: 2px solid var(--ink-muted);
+        background: rgba(255, 255, 255, 0.75);
+        cursor: pointer;
+        display: inline-grid;
+        place-content: center;
+        transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .round-tick::after {
+        content: "✓";
+        color: var(--paper);
+        font-size: 0.85rem;
+        font-weight: 700;
+        transform: scale(0);
+        transition: transform 0.15s ease;
+    }
+
+    .round-tick:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .round-tick:checked::after {
+        transform: scale(1);
+    }
+
+    .round-tick:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .approval-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    .approval-label {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+    }
+
+    .btn-accept {
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+        border-radius: var(--radius-sm);
+        border: none;
+        background: var(--accent);
+        color: var(--paper);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s, background 0.2s;
+    }
+
+    .btn-accept:hover:not(:disabled) {
+        background: var(--ink);
+    }
+
+    .btn-accept:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .approval-status {
+        display: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--accent);
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="terms-backdrop">
+    <section class="terms-container">
+        <div>
+            <h1 class="cta-title">Terms and Conditions</h1>
+            <p class="auth-subtitle">
+                Each condition below is strictly important and confidential between Finamo (the company) and you (the user). Tick to approve and proceed.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="condition-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">1. Acceptance of Terms</h2>
+                </div>
+                <input type="checkbox" class="round-tick condition-tick" aria-label="Approve Acceptance of Terms">
+            </div>
+            <p class="feature-body">
+                By accessing or creating an account on Finamo, you enter a confidential agreement with the company and agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of the application.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="condition-top">
+                <div>
+                    
+                    <h2 class="feature-title" style="margin-bottom: 0;">2. Use of Service</h2>
+                </div>
+                <input type="checkbox" class="round-tick condition-tick" aria-label="Approve Use of Service">
+            </div>
+            <p class="feature-body">
+                Finamo is provided as a personal expense tracking tool to help you privately log and review your transactions. It does not constitute financial, tax, or legal advice. Both company safeguards and user login credentials must be kept strictly confidential.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="condition-top">
+                <div>
+                    
+                    <h2 class="feature-title" style="margin-bottom: 0;">3. User Data</h2>
+                </div>
+                <input type="checkbox" class="round-tick condition-tick" aria-label="Approve User Data">
+            </div>
+            <p class="feature-body">
+                All expense records, categories, and personal financial details are treated as confidential between the company and the user. You retain ownership of your records, and Finamo processes them solely to deliver your private expense tracking dashboard.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="condition-top">
+                <div>
+                    
+                    <h2 class="feature-title" style="margin-bottom: 0;">4. Limitations of Liability</h2>
+                </div>
+                <input type="checkbox" class="round-tick condition-tick" aria-label="Approve Limitations of Liability">
+            </div>
+            <p class="feature-body">
+                Finamo is provided on an "as is" and "as available" basis without warranties of any kind. To the fullest extent permitted by law, the company is not liable for financial decisions, calculation discrepancies, service interruptions, or loss of data arising from use of the service.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <div class="condition-top">
+                <div>
+                    <h2 class="feature-title" style="margin-bottom: 0;">5. Changes to Terms</h2>
+                </div>
+                <input type="checkbox" class="round-tick condition-tick" aria-label="Approve Changes to Terms">
+            </div>
+            <p class="feature-body">
+                We may revise these confidential Terms and Conditions periodically as features evolve. Updated terms take effect once posted on this page, and continued use of Finamo constitutes your ongoing approval of the revised conditions.
+            </p>
+        </div>
+
+        <div class="glass-card approval-card">
+            <label class="approval-label" for="approve-all">
+                <input type="checkbox" id="approve-all" class="round-tick">
+                <span>I confirm that I have read and approve all Important &amp; Confidential conditions between the company and user.</span>
+            </label>
+            <button type="button" id="accept-btn" class="btn-accept" disabled>
+                I accept and Agreed To Proceed with Conditions
+            </button>
+            <p id="approval-status" class="approval-status" role="status">
+                ✓ Conditions approved and accepted. Proceeding...
+            </p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const conditionTicks = Array.from(document.querySelectorAll('.condition-tick'));
+        const approveAll = document.getElementById('approve-all');
+        const acceptBtn = document.getElementById('accept-btn');
+        const statusMsg = document.getElementById('approval-status');
+
+        function syncState() {
+            conditionTicks.forEach(function (tick) {
+                tick.closest('.glass-card').classList.toggle('is-checked', tick.checked);
+            });
+            const allChecked = conditionTicks.every(function (tick) { return tick.checked; });
+            approveAll.checked = allChecked;
+            acceptBtn.disabled = !allChecked;
+        }
+
+        conditionTicks.forEach(function (tick) {
+            tick.addEventListener('change', syncState);
+        });
+
+        approveAll.addEventListener('change', function () {
+            conditionTicks.forEach(function (tick) { tick.checked = approveAll.checked; });
+            syncState();
+        });
+
+        acceptBtn.addEventListener('click', function () {
+            statusMsg.style.display = 'block';
+            acceptBtn.disabled = true;
+            setTimeout(function () {
+                window.location.href = '/';
+            }, 900);
+        });
+    })();
+</script>
+{% endblock %}
