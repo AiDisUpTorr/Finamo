@@ -1,0 +1,194 @@
+{% extends "app_layout.html" %}
+
+{% block title %}EBI Ledger — Finamo{% endblock %}
+
+{% block content %}
+<div class="space-y-7">
+
+  {% if saved == 'created' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 text-emerald-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emeraldglow shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Ledger entry logged successfully.</span>
+  </div>
+  {% elif saved == 'updated' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 text-emerald-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emeraldglow shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Ledger entry updated cleanly.</span>
+  </div>
+  {% elif saved == 'deleted' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-gold/15 border border-gold/35 text-amber-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+    <span>Entry removed from your ledger.</span>
+  </div>
+  {% endif %}
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div class="space-y-2">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill-lux text-xs font-semibold uppercase tracking-wider text-electric">
+        <span class="w-1.5 h-1.5 rounded-full bg-electric"></span> Clarity Before Spend
+      </span>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">EBI Ledger</h1>
+      <p class="text-sm text-slate-400">Inspect, filter, and refine every rupee across Expense, Budget &amp; Invest lanes.</p>
+    </div>
+
+    <a href="/expenses/add" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-gold to-amber-300 text-obsidian hover:brightness-110 transition-all shadow-[0_12px_30px_rgba(212,175,55,0.22)] self-start sm:self-auto">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+      Log New Entry
+    </a>
+  </div>
+
+  <!-- 4 Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div class="glass-surface rounded-3xl p-5 relative overflow-hidden">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Outflow ({{ active_month }})</p>
+      <p class="font-display font-bold text-2xl text-white mt-1.5">{{ current_user.currency }}{{ "{:,.2f}".format(month_stats.total_outflow) }}</p>
+      <p class="text-xs text-slate-400 mt-1">{{ month_stats.count }} total transactions</p>
+    </div>
+    <div class="glass-surface rounded-3xl p-5 relative overflow-hidden border-electric/25">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-blue-300">Expense Lane</p>
+      <p class="font-display font-bold text-2xl text-blue-300 mt-1.5">{{ current_user.currency }}{{ "{:,.2f}".format(month_stats.expense_bucket_total) }}</p>
+      <p class="text-xs text-slate-400 mt-1">Daily &amp; discretionary spend</p>
+    </div>
+    <div class="glass-surface rounded-3xl p-5 relative overflow-hidden border-gold/25">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-200">Budget Lane</p>
+      <p class="font-display font-bold text-2xl text-gold mt-1.5">{{ current_user.currency }}{{ "{:,.2f}".format(month_stats.budget_bucket_total) }}</p>
+      <p class="text-xs text-slate-400 mt-1">Reserved bills &amp; EMIs</p>
+    </div>
+    <div class="glass-surface rounded-3xl p-5 relative overflow-hidden border-emeraldglow/25">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Invest Lane</p>
+      <p class="font-display font-bold text-2xl text-emerald-300 mt-1.5">{{ current_user.currency }}{{ "{:,.2f}".format(month_stats.invest_bucket_total) }}</p>
+      <p class="text-xs text-slate-400 mt-1">Compounding long-term assets</p>
+    </div>
+  </div>
+
+  <!-- Quick EBI Lane Filter Pills + Smart Search Dock -->
+  <div class="glass-surface rounded-3xl p-5 space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold text-slate-400 mr-1">Quick Lane:</span>
+      <a href="/expenses?month={{ active_month }}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all {% if not filter_bucket %}bg-white text-obsidian shadow{% else %}bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10{% endif %}">All</a>
+      <a href="/expenses?month={{ active_month }}&ebi_bucket=Expense" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all {% if filter_bucket == 'Expense' %}bg-electric text-obsidian shadow{% else %}bg-electric/10 text-blue-300 border border-electric/25 hover:bg-electric/20{% endif %}">Expense</a>
+      <a href="/expenses?month={{ active_month }}&ebi_bucket=Budget" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all {% if filter_bucket == 'Budget' %}bg-gold text-obsidian shadow{% else %}bg-gold/10 text-amber-200 border border-gold/25 hover:bg-gold/20{% endif %}">Budget</a>
+      <a href="/expenses?month={{ active_month }}&ebi_bucket=Invest" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all {% if filter_bucket == 'Invest' %}bg-emeraldglow text-obsidian shadow{% else %}bg-emeraldglow/10 text-emerald-300 border border-emeraldglow/25 hover:bg-emeraldglow/20{% endif %}">Invest</a>
+    </div>
+
+    <form method="GET" action="/expenses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+      <div class="lg:col-span-2">
+        <label for="f-month" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Month</label>
+        <input id="f-month" type="month" name="month" value="{{ active_month }}" class="w-full px-3.5 py-2.5 rounded-2xl input-lux text-xs" />
+      </div>
+
+      <div class="lg:col-span-3">
+        <label for="f-cat" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Category</label>
+        <select id="f-cat" name="category" class="w-full px-3.5 py-2.5 rounded-2xl input-lux text-xs">
+          <option value="">All categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat }}" {% if filter_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="lg:col-span-2">
+        <label for="f-bucket" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">EBI Lane</label>
+        <select id="f-bucket" name="ebi_bucket" class="w-full px-3.5 py-2.5 rounded-2xl input-lux text-xs">
+          <option value="">All lanes</option>
+          {% for b in ebi_buckets %}
+          <option value="{{ b }}" {% if filter_bucket == b %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="lg:col-span-3">
+        <label for="f-q" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Search</label>
+        <input id="f-q" type="text" name="q" value="{{ filter_q }}" placeholder="Search title or notes..." class="w-full px-3.5 py-2.5 rounded-2xl input-lux text-xs placeholder-slate-500" />
+      </div>
+
+      <div class="lg:col-span-2 flex items-center gap-2">
+        <button type="submit" class="flex-1 py-2.5 px-4 rounded-2xl text-xs font-bold bg-white text-obsidian hover:bg-gold transition-colors">
+          Filter
+        </button>
+        <a href="/expenses" class="py-2.5 px-3 rounded-2xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+          Reset
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Ledger Glass Table -->
+  <div class="glass-surface rounded-3xl overflow-hidden">
+    {% if expenses %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-obsidian/40">
+            <th class="py-4 px-5 font-semibold">Date</th>
+            <th class="py-4 px-5 font-semibold">Description</th>
+            <th class="py-4 px-5 font-semibold">Category</th>
+            <th class="py-4 px-5 font-semibold">EBI Lane</th>
+            <th class="py-4 px-5 font-semibold">Method</th>
+            <th class="py-4 px-5 font-semibold text-right">Amount</th>
+            <th class="py-4 px-5 font-semibold text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.06] text-sm">
+          {% for item in expenses %}
+          <tr class="hover:bg-white/[0.025] transition-colors">
+            <td class="py-4 px-5 text-xs text-slate-400 whitespace-nowrap">{{ item.expense_date.strftime('%d %b %Y') }}</td>
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">{{ item.title }}</span>
+                {% if item.is_recurring %}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-amber-200 border border-gold/30">Recurring</span>
+                {% endif %}
+              </div>
+              {% if item.notes %}
+              <p class="text-xs text-slate-400 mt-0.5 max-w-md truncate">{{ item.notes }}</p>
+              {% endif %}
+            </td>
+            <td class="py-4 px-5 text-xs text-slate-300">{{ item.category }}</td>
+            <td class="py-4 px-5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border {% if item.ebi_bucket == 'Invest' %}bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30{% elif item.ebi_bucket == 'Budget' %}bg-gold/15 text-amber-200 border-gold/30{% else %}bg-electric/15 text-blue-300 border-electric/30{% endif %}">
+                <span class="w-1.5 h-1.5 rounded-full {% if item.ebi_bucket == 'Invest' %}bg-emeraldglow{% elif item.ebi_bucket == 'Budget' %}bg-gold{% else %}bg-electric{% endif %}"></span>
+                {{ item.ebi_bucket }}
+              </span>
+            </td>
+            <td class="py-4 px-5 text-xs text-slate-400">{{ item.payment_method }}</td>
+            <td class="py-4 px-5 text-right font-display font-bold whitespace-nowrap {% if item.ebi_bucket == 'Invest' %}text-emerald-300{% else %}text-white{% endif %}">
+              {{ current_user.currency }}{{ "{:,.2f}".format(item.amount) }}
+            </td>
+            <td class="py-4 px-5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-2">
+                <a href="/expenses/{{ item.id }}/edit" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] border border-white/12 text-slate-200 hover:border-gold hover:text-gold transition-colors">
+                  Edit
+                </a>
+                <form method="POST" action="/expenses/{{ item.id }}/delete" class="inline m-0" data-confirm="Delete '{{ item.title }}'?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                  <button type="submit" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20 transition-colors">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="py-16 px-6 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 text-electric flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      </div>
+      <p class="font-display font-bold text-lg text-white">No ledger entries match this view</p>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Log an expense, reserved bill, or investment to begin tracking your monthly EBI flow.</p>
+      <div class="pt-2">
+        <a href="/expenses/add" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-gold text-obsidian hover:brightness-110 transition-all">
+          + Log Entry
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

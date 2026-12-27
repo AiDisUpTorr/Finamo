@@ -1,0 +1,478 @@
+{% extends "app_layout.html" %}
+
+{% block title %}Finamo Command — Wealth Dashboard{% endblock %}
+
+{% block content %}
+<div class="space-y-7">
+
+  {% if welcome %}
+  <div class="glass-surface rounded-3xl p-5 border-emeraldglow/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <span class="w-10 h-10 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 flex items-center justify-center text-emeraldglow shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      </span>
+      <div>
+        <p class="text-sm font-display font-bold text-white">Welcome to Finamo Command, {{ current_user.name }}!</p>
+        <p class="text-xs text-slate-300 mt-0.5">Your workspace is active. Log entries, set category guardrails, or add assets below to watch your live EBI gauges respond.</p>
+      </div>
+    </div>
+    <a href="/profile" class="px-4 py-2 rounded-full text-xs font-semibold bg-emeraldglow/15 text-emerald-300 border border-emeraldglow/35 hover:bg-emeraldglow/25 transition-colors shrink-0 self-start sm:self-center">
+      Set Monthly Income &rarr;
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- ================= COMMAND HERO HEADER ================= -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill-lux text-xs font-semibold tracking-wider uppercase {% if summary.is_pro_mode %}text-emerald-300{% else %}text-gold{% endif %}">
+        <span class="w-2 h-2 rounded-full {% if summary.is_pro_mode %}bg-emeraldglow animate-pulse{% else %}bg-gold animate-pulse{% endif %}"></span>
+        {{ summary.trajectory_mode }} &middot; Focus: {{ current_user.ebi_focus }}
+      </div>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
+        Finamo <span class="bg-gradient-to-r from-white via-slate-100 to-gold bg-clip-text text-transparent">Command</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400">
+        Executive clarity across Expense, Budget &amp; Invest for <span class="text-slate-200 font-semibold">{{ active_month }}</span>.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <form method="GET" action="/dashboard" class="inline-flex items-center gap-2 p-1.5 rounded-full glass-surface">
+        <input type="month" name="month" value="{{ active_month }}" aria-label="Select month"
+               class="bg-transparent text-xs font-semibold text-slate-200 pl-3 pr-1 py-1 focus:outline-none" />
+        <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-gold hover:text-obsidian transition-colors">
+          Apply
+        </button>
+      </form>
+
+      <a href="/expenses/add" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-obsidian hover:bg-gold hover:text-obsidian transition-all shadow-[0_12px_30px_rgba(255,255,255,0.14)] active:scale-95">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+        Log EBI Entry
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= 4 BENTO KPI GLASS CARDS ================= -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <!-- 1. Net Worth -->
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+      <div class="absolute -top-14 -right-14 w-36 h-36 bg-emeraldglow/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex items-start justify-between gap-3 mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Worth</span>
+        <span class="w-10 h-10 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/30 flex items-center justify-center text-emeraldglow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 4.75v8.5L12 21l-8.5-4.75v-8.5L12 3z" /></svg>
+        </span>
+      </div>
+      <p class="relative font-display font-bold text-2xl sm:text-3xl tracking-tight {% if summary.wealth.net_worth >= 0 %}text-white{% else %}text-rose-400{% endif %}">
+        {{ current_user.currency }}{{ "{:,.2f}".format(summary.wealth.net_worth) }}
+      </p>
+      <div class="relative mt-3 flex items-center justify-between text-xs">
+        <span class="text-emerald-300 font-medium">{{ summary.wealth.verdict }}</span>
+        <a href="/wealth" class="text-slate-400 hover:text-gold transition-colors">Balance &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 2. Monthly Spend (E + B) -->
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+      <div class="absolute -top-14 -right-14 w-36 h-36 bg-electric/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex items-start justify-between gap-3 mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Spend</span>
+        <span class="w-10 h-10 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-electric">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h4m4 0h2M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" /></svg>
+        </span>
+      </div>
+      <p class="relative font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">
+        {{ current_user.currency }}{{ "{:,.2f}".format(summary.expenses.non_invest_spend) }}
+      </p>
+      <div class="relative mt-3 flex items-center justify-between text-xs text-slate-400">
+        <span>{{ summary.expenses.count }} entries in {{ active_month }}</span>
+        <span class="text-blue-300 font-medium">E + B Lanes</span>
+      </div>
+    </div>
+
+    <!-- 3. Compounding Invested (I) -->
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+      <div class="absolute -top-14 -right-14 w-36 h-36 bg-emeraldglow/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex items-start justify-between gap-3 mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Invested Capital</span>
+        <span class="w-10 h-10 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/30 flex items-center justify-center text-emeraldglow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6" /></svg>
+        </span>
+      </div>
+      <p class="relative font-display font-bold text-2xl sm:text-3xl tracking-tight text-emerald-300">
+        {{ current_user.currency }}{{ "{:,.2f}".format(summary.expenses.invest_bucket_total) }}
+      </p>
+      <div class="relative mt-3 flex items-center justify-between text-xs text-slate-400">
+        <span>{{ summary.ebi_split.invest_pct }}% of total outflow</span>
+        <a href="/expenses/add?bucket=Invest" class="text-emerald-300 hover:underline font-medium">+ Invest</a>
+      </div>
+    </div>
+
+    <!-- 4. Monthly Cash Surplus & Income -->
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+      <div class="absolute -top-14 -right-14 w-36 h-36 bg-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex items-start justify-between gap-3 mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cashflow Surplus</span>
+        <span class="w-10 h-10 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" /></svg>
+        </span>
+      </div>
+      {% if current_user.monthly_income > 0 %}
+      <p class="relative font-display font-bold text-2xl sm:text-3xl tracking-tight {% if summary.monthly_surplus >= 0 %}text-gold{% else %}text-rose-400{% endif %}">
+        {{ current_user.currency }}{{ "{:,.2f}".format(summary.monthly_surplus) }}
+      </p>
+      <div class="relative mt-3 flex items-center justify-between text-xs text-slate-400">
+        <span>Income: {{ current_user.currency }}{{ "{:,.0f}".format(current_user.monthly_income) }}</span>
+        <span class="text-gold font-medium">Score {{ summary.health_score }}/100</span>
+      </div>
+      {% else %}
+      <p class="relative font-display font-bold text-2xl sm:text-3xl tracking-tight text-gold">
+        {{ summary.health_score }} <span class="text-base font-medium text-slate-400">/ 100</span>
+      </p>
+      <div class="relative mt-3 flex items-center justify-between text-xs">
+        <span class="text-slate-400">EBI Health Index</span>
+        <a href="/profile" class="text-gold font-semibold hover:underline">Set income &rarr;</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ================= CENTERPIECE ROW: EBI GAUGES (1:1 landing.html) + LIVE BALANCE BEAM ================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left 7 Cols: EBI Rule Allocation + Multi-Segment SVG Donut + Health Arc -->
+    <div class="lg:col-span-7 glass-surface rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-64 h-64 bg-electric/12 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-slatecool font-semibold">Core Wealth Engine</p>
+          <h2 class="font-display font-bold text-xl text-white">EBI Rule Momentum</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {% if summary.is_pro_mode %}bg-emeraldglow/15 text-emerald-300 border border-emeraldglow/30{% else %}bg-gold/15 text-amber-200 border border-gold/30{% endif %}">
+          <span class="w-1.5 h-1.5 rounded-full {% if summary.is_pro_mode %}bg-emeraldglow{% else %}bg-gold{% endif %}"></span>
+          {{ summary.trajectory_mode }}
+        </span>
+      </div>
+
+      <!-- Dual SVG Gauges Row (exact landing.html aesthetic driven by live user numbers!) -->
+      {% set exp_dash = (summary.ebi_split.expense_pct * 2.26)|round(1) %}
+      {% set bud_dash = (summary.ebi_split.budget_pct * 2.26)|round(1) %}
+      {% set inv_dash = (summary.ebi_split.invest_pct * 2.26)|round(1) %}
+      {% set arc_offset = (226 - (summary.health_score * 2.26))|round(1) %}
+      <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Multi-segment Donut Ring -->
+        <div class="rounded-2xl bg-obsidian/55 border border-white/10 p-4 flex items-center gap-4">
+          <svg viewBox="0 0 100 100" class="w-20 h-20 shrink-0 -rotate-90">
+            <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+            {% if summary.expenses.total_outflow > 0 %}
+            <circle class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#4F8BFF" stroke-width="10"
+                    stroke-dasharray="{{ exp_dash }} 226" stroke-dashoffset="0" />
+            <circle class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#D4AF37" stroke-width="10"
+                    stroke-dasharray="{{ bud_dash }} 226" stroke-dashoffset="-{{ exp_dash }}" />
+            <circle class="smooth-svg" cx="50" cy="50" r="36" fill="none" stroke="#10B981" stroke-width="10"
+                    stroke-dasharray="{{ inv_dash }} 226" stroke-dashoffset="-{{ (exp_dash + bud_dash)|round(1) }}" />
+            {% endif %}
+          </svg>
+          <div class="space-y-1 min-w-0">
+            <p class="text-xs font-bold text-white">Live Outflow Mix</p>
+            <p class="text-xs text-slate-300 leading-snug">
+              Total: <span class="font-semibold text-white">{{ current_user.currency }}{{ "{:,.0f}".format(summary.expenses.total_outflow) }}</span>
+            </p>
+            <p class="text-[11px] text-slate-400">Blue: Expense &middot; Gold: Bills &middot; Emerald: Invest</p>
+          </div>
+        </div>
+
+        <!-- Health Momentum Arc Gauge -->
+        <div class="rounded-2xl bg-obsidian/55 border border-white/10 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-white">Health Arc</p>
+            <span class="text-xs font-bold {% if summary.health_score >= 70 %}text-emerald-300{% elif summary.health_score >= 45 %}text-gold{% else %}text-rose-400{% endif %}">
+              {{ summary.health_score }} / 100
+            </span>
+          </div>
+          <svg viewBox="0 0 180 96" class="w-full h-16 mt-1">
+            <path d="M 18 82 A 72 72 0 0 1 162 82" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round" />
+            <path class="smooth-svg" d="M 18 82 A 72 72 0 0 1 162 82" fill="none"
+                  stroke="{% if summary.health_score >= 70 %}#10B981{% elif summary.health_score >= 45 %}#D4AF37{% else %}#EF4444{% endif %}"
+                  stroke-width="12" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="{{ arc_offset }}" />
+          </svg>
+          <p class="text-[11px] text-slate-400">
+            {% if summary.budgets.exceeded_count > 0 %}
+            {{ summary.budgets.exceeded_count }} budget cap(s) exceeded this month.
+            {% else %}
+            Disciplined EBI habits keep bill risk low.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <!-- Three Animated EBI Lane Bars -->
+      <div class="relative space-y-4">
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="inline-flex items-center gap-2 font-semibold text-blue-300">
+              <span class="w-2 h-2 rounded-full bg-electric"></span> Expense (Daily &amp; Lifestyle)
+            </span>
+            <span class="text-slate-200 font-semibold">
+              {{ current_user.currency }}{{ "{:,.2f}".format(summary.expenses.expense_bucket_total) }}
+              <span class="text-slate-400 font-normal">({{ summary.ebi_split.expense_pct }}%)</span>
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/[0.07] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-electric transition-all duration-500" style="width: {{ summary.ebi_split.expense_pct }}%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="inline-flex items-center gap-2 font-semibold text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-gold"></span> Budget (Reserved Bills &amp; EMIs)
+            </span>
+            <span class="text-slate-200 font-semibold">
+              {{ current_user.currency }}{{ "{:,.2f}".format(summary.expenses.budget_bucket_total) }}
+              <span class="text-slate-400 font-normal">({{ summary.ebi_split.budget_pct }}%)</span>
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/[0.07] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-gold transition-all duration-500" style="width: {{ summary.ebi_split.budget_pct }}%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="inline-flex items-center gap-2 font-semibold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emeraldglow"></span> Invest (Compounding Surplus)
+            </span>
+            <span class="text-slate-200 font-semibold">
+              {{ current_user.currency }}{{ "{:,.2f}".format(summary.expenses.invest_bucket_total) }}
+              <span class="text-slate-400 font-normal">({{ summary.ebi_split.invest_pct }}%)</span>
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/[0.07] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emeraldglow transition-all duration-500" style="width: {{ summary.ebi_split.invest_pct }}%;"></div>
+          </div>
+        </div>
+      </div>
+
+      {% if summary.expenses.by_category %}
+      <div class="relative mt-6 pt-5 border-t border-white/10">
+        <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2.5">Category Spend Footprint</p>
+        <div class="flex flex-wrap gap-2">
+          {% for cat, amt in summary.expenses.by_category.items() %}
+          <a href="/expenses?month={{ active_month }}&category={{ cat|urlencode }}" class="px-3 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-slate-200 hover:border-gold/50 transition-colors">
+            {{ cat }} &middot; <span class="font-semibold text-white">{{ current_user.currency }}{{ "{:,.0f}".format(amt) }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right 5 Cols: Live Assets vs Liabilities Balance Beam -->
+    <div class="lg:col-span-5 glass-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute -top-20 -left-20 w-52 h-52 bg-emeraldglow/12 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-electric font-semibold">Wealth Tilt</p>
+            <h2 class="font-display font-bold text-xl text-white">Assets vs. Liabilities</h2>
+          </div>
+          <a href="/wealth" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] border border-white/12 text-gold hover:bg-gold hover:text-obsidian transition-colors">
+            Manage &rarr;
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian/60 border border-white/10 p-5 flex flex-col items-center">
+          <div class="flex items-center justify-between w-full text-[11px] font-bold uppercase tracking-wider mb-2">
+            <span class="text-emerald-300">Assets</span>
+            <span class="px-2.5 py-0.5 rounded-full border {% if summary.wealth.verdict_tone == 'emerald' %}bg-emeraldglow/15 text-emerald-300 border-emeraldglow/35{% elif summary.wealth.verdict_tone == 'danger' %}bg-rose-500/15 text-rose-300 border-rose-500/35{% else %}bg-gold/15 text-gold border-gold/35{% endif %}">
+              {{ summary.wealth.verdict }}
+            </span>
+            <span class="text-rose-300">Liabilities</span>
+          </div>
+
+          <svg viewBox="0 0 360 110" class="w-full max-w-xs h-28 overflow-visible">
+            <defs>
+              <linearGradient id="cmdBeamGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#F43F5E" />
+              </linearGradient>
+            </defs>
+            <polygon points="180,62 162,98 198,98" fill="#0D1B2A" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+            <rect x="135" y="96" width="90" height="6" rx="3" fill="rgba(255,255,255,0.16)" />
+            <g class="beam-pivot" style="transform: rotate({{ summary.wealth.beam_tilt_deg }}deg);">
+              <rect x="35" y="54" width="290" height="8" rx="4" fill="url(#cmdBeamGrad)" />
+              <circle cx="52" cy="40" r="14" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2" />
+              <circle cx="308" cy="40" r="14" fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="2" />
+            </g>
+            <circle cx="180" cy="58" r="6" fill="#D4AF37" />
+          </svg>
+
+          <div class="grid grid-cols-2 gap-3 w-full mt-3 pt-3 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[11px] text-slate-400">Total Assets</p>
+              <p class="font-display font-bold text-sm sm:text-base text-emerald-300">{{ current_user.currency }}{{ "{:,.0f}".format(summary.wealth.total_assets) }}</p>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400">Total Liabilities</p>
+              <p class="font-display font-bold text-sm sm:text-base text-rose-300">{{ current_user.currency }}{{ "{:,.0f}".format(summary.wealth.total_liabilities) }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Quick-Log Form Right on Dashboard -->
+      <div class="mt-5 pt-5 border-t border-white/10">
+        <p class="text-xs font-bold text-white mb-3 flex items-center justify-between">
+          <span>Quick Log Entry</span>
+          <a href="/expenses/add" class="text-[11px] text-gold font-semibold hover:underline">Full studio &rarr;</a>
+        </p>
+        <form method="POST" action="/expenses/add" class="space-y-2.5">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <input type="hidden" name="payment_method" value="UPI" />
+          <input type="hidden" name="expense_date" value="{{ today_iso }}" />
+          <div class="grid grid-cols-12 gap-2">
+            <input type="text" name="title" required placeholder="Title (e.g. Coffee, SIP)"
+                   class="col-span-7 px-3.5 py-2.5 rounded-2xl input-lux text-xs placeholder-slate-500" />
+            <input type="number" name="amount" step="0.01" min="0.01" required placeholder="{{ current_user.currency }} Amount"
+                   class="col-span-5 px-3.5 py-2.5 rounded-2xl input-lux text-xs placeholder-slate-500" />
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <select name="category" class="col-span-5 px-3 py-2 rounded-2xl input-lux text-xs">
+              {% for cat in categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+              {% endfor %}
+            </select>
+            <select name="ebi_bucket" class="col-span-4 px-3 py-2 rounded-2xl input-lux text-xs">
+              {% for b in ebi_buckets %}
+              <option value="{{ b }}">{{ b }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="col-span-3 py-2 rounded-2xl text-xs font-bold bg-gold text-obsidian hover:brightness-110 transition-all">
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= LOWER ROW: RECENT LEDGER + PROACTIVE BUDGET GUARDRAILS ================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left 7 Cols: Recent Ledger Entries -->
+    <div class="lg:col-span-7 glass-surface rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-slatecool font-semibold">Live Feed</p>
+          <h2 class="font-display font-bold text-xl text-white">Recent EBI Activity</h2>
+        </div>
+        <a href="/expenses?month={{ active_month }}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] border border-white/12 text-slate-200 hover:border-gold/50 transition-colors">
+          Full Ledger &rarr;
+        </a>
+      </div>
+
+      {% if recent_expenses %}
+      <div class="divide-y divide-white/[0.07]">
+        {% for item in recent_expenses %}
+        <div class="py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.02] -mx-2 px-2 rounded-2xl transition-colors">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center font-display font-bold text-xs border {% if item.ebi_bucket == 'Invest' %}bg-emeraldglow/15 text-emerald-300 border-emeraldglow/30{% elif item.ebi_bucket == 'Budget' %}bg-gold/15 text-gold border-gold/30{% else %}bg-electric/15 text-blue-300 border-electric/30{% endif %}">
+              {{ item.ebi_bucket[0] }}
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-semibold text-white truncate">{{ item.title }}</p>
+                {% if item.is_recurring %}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-amber-200 border border-gold/25">Recurring</span>
+                {% endif %}
+              </div>
+              <p class="text-xs text-slate-400 truncate">
+                {{ item.expense_date.strftime('%d %b %Y') }} &middot; {{ item.category }} &middot; {{ item.payment_method }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="text-right">
+              <p class="font-display font-bold text-sm {% if item.ebi_bucket == 'Invest' %}text-emerald-300{% else %}text-white{% endif %}">
+                {{ current_user.currency }}{{ "{:,.2f}".format(item.amount) }}
+              </p>
+              <span class="text-[11px] text-slate-400">{{ item.ebi_bucket }}</span>
+            </div>
+            <a href="/expenses/{{ item.id }}/edit" class="p-2 rounded-full text-slate-400 hover:text-gold hover:bg-white/5 transition-colors" title="Edit entry">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" /></svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="rounded-2xl bg-obsidian/45 border border-dashed border-white/15 py-10 px-6 text-center space-y-3">
+        <p class="text-sm text-slate-300 font-medium">No transactions logged for {{ active_month }} yet.</p>
+        <p class="text-xs text-slate-400">Use Quick Log or open the EBI Entry Studio to record your first rupee.</p>
+        <a href="/expenses/add" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gold text-obsidian hover:brightness-110 transition-all">
+          + Log First Entry
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right 5 Cols: Monthly Budget Guardrails -->
+    <div class="lg:col-span-5 glass-surface rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-gold font-semibold">Zero Missed Deadlines</p>
+          <h2 class="font-display font-bold text-xl text-white">Budget Guardrails</h2>
+        </div>
+        <a href="/budgets?month={{ active_month }}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] border border-white/12 text-slate-200 hover:border-gold/50 transition-colors">
+          Configure &rarr;
+        </a>
+      </div>
+
+      {% if summary.budgets['items'] %}
+      <div class="space-y-4">
+        {% for b in summary.budgets['items'] %}
+        <div class="p-4 rounded-2xl bg-obsidian/55 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-white">{{ b.category }}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border {% if b.status == 'exceeded' %}bg-rose-500/15 text-rose-300 border-rose-500/35{% elif b.status == 'warning' %}bg-gold/15 text-amber-200 border-gold/35{% else %}bg-emeraldglow/15 text-emerald-300 border-emeraldglow/35{% endif %}">
+              {% if b.status == 'exceeded' %}Exceeded {{ b.utilization_pct }}%{% elif b.status == 'warning' %}Alert {{ b.utilization_pct }}%{% else %}{{ b.utilization_pct }}% Used{% endif %}
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/[0.08] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 {% if b.status == 'exceeded' %}bg-rose-500{% elif b.status == 'warning' %}bg-gold{% else %}bg-emeraldglow{% endif %}"
+                 style="width: {{ b.bar_width_pct }}%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>{{ current_user.currency }}{{ "{:,.0f}".format(b.spent_amount) }} of {{ current_user.currency }}{{ "{:,.0f}".format(b.limit_amount) }}</span>
+            {% if b.remaining_amount >= 0 %}
+            <span class="text-emerald-300 font-medium">{{ current_user.currency }}{{ "{:,.0f}".format(b.remaining_amount) }} left</span>
+            {% else %}
+            <span class="text-rose-400 font-medium">{{ current_user.currency }}{{ "{:,.0f}".format(b.remaining_amount|abs) }} over</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="rounded-2xl bg-obsidian/45 border border-dashed border-white/15 py-10 px-6 text-center space-y-3">
+        <p class="text-sm text-slate-300 font-medium">No monthly caps configured for {{ active_month }}.</p>
+        <p class="text-xs text-slate-400">Set proactive alerts at 80% utilization so bills never catch you off guard.</p>
+        <a href="/budgets?month={{ active_month }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 hover:border-gold transition-colors">
+          Set Budget Caps &rarr;
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

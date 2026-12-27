@@ -1,0 +1,176 @@
+{% extends "app_layout.html" %}
+
+{% block title %}Monthly Budget Blueprint — Finamo{% endblock %}
+
+{% block content %}
+<div class="space-y-7">
+
+  {% if saved == '1' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 text-emerald-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emeraldglow shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Monthly budget guardrail saved for {{ active_month }}.</span>
+  </div>
+  {% elif saved == 'deleted' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-gold/15 border border-gold/35 text-amber-200 text-sm">
+    Budget guardrail removed.
+  </div>
+  {% endif %}
+  {% if error %}
+  <div class="px-5 py-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-sm">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <!-- Header -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div class="space-y-2">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill-lux text-xs font-semibold uppercase tracking-wider text-gold">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Zero Missed Deadlines
+      </span>
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">Budget Blueprint</h1>
+      <p class="text-sm text-slate-400">Assign proactive spending ceilings for <span class="text-white font-semibold">{{ active_month }}</span> before surprise bills strike.</p>
+    </div>
+
+    <form method="GET" action="/budgets" class="inline-flex items-center gap-2 p-1.5 rounded-full glass-surface self-start lg:self-auto">
+      <input type="month" name="month" value="{{ active_month }}" aria-label="Select budget month"
+             class="bg-transparent text-xs font-semibold text-slate-200 pl-3 pr-1 py-1 focus:outline-none" />
+      <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-obsidian hover:bg-gold transition-colors">
+        Switch Month
+      </button>
+    </form>
+  </div>
+
+  <!-- 3 KPI Strip -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-32 h-32 bg-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Guardrail Cap</p>
+      <p class="font-display font-bold text-2xl sm:text-3xl text-gold mt-2">{{ current_user.currency }}{{ "{:,.2f}".format(budget_data.total_budgeted) }}</p>
+      <p class="text-xs text-slate-400 mt-2">{{ budget_data['items']|length }} active category caps</p>
+    </div>
+
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-32 h-32 bg-electric/15 rounded-full blur-2xl pointer-events-none"></div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tracked Category Spend</p>
+      <p class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">{{ current_user.currency }}{{ "{:,.2f}".format(budget_data.total_spent_in_budgets) }}</p>
+      <p class="text-xs text-blue-300 mt-2">{{ budget_data.overall_utilization_pct }}% aggregate utilization</p>
+    </div>
+
+    <div class="glass-surface rounded-3xl p-6 relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-32 h-32 bg-emeraldglow/15 rounded-full blur-2xl pointer-events-none"></div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Guardrail Health</p>
+      <p class="font-display font-bold text-2xl sm:text-3xl mt-2 {% if budget_data.exceeded_count > 0 %}text-rose-400{% elif budget_data.alerts_count > 0 %}text-gold{% else %}text-emerald-300{% endif %}">
+        {% if budget_data.exceeded_count > 0 %}{{ budget_data.exceeded_count }} Exceeded{% elif budget_data.alerts_count > 0 %}{{ budget_data.alerts_count }} Warning{% else %}All Clear{% endif %}
+      </p>
+      <p class="text-xs text-slate-400 mt-2">{{ budget_data.alerts_count }} total threshold alert(s)</p>
+    </div>
+  </div>
+
+  <!-- 12-Col Layout: Configure Form (4) + Active Guardrail Cards (8) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left 4 Cols: Upsert Guardrail Studio -->
+    <div class="lg:col-span-4 glass-surface rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+      <div class="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+      <h2 class="font-display font-bold text-xl text-white">Set Category Cap</h2>
+      <p class="text-xs text-slate-400 mt-1 mb-5">Selecting an existing category updates its cap for {{ active_month }}.</p>
+
+      <form method="POST" action="/budgets" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <input type="hidden" name="month" value="{{ active_month }}" />
+
+        <div>
+          <label for="b-cat" class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label>
+          <select id="b-cat" name="category" class="w-full px-4 py-3 rounded-2xl input-lux text-sm">
+            {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="b-limit" class="block text-xs font-semibold text-slate-300 mb-1.5">Monthly Ceiling ({{ current_user.currency }})</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-4 flex items-center text-gold font-display font-bold text-sm pointer-events-none">{{ current_user.currency }}</span>
+            <input id="b-limit" type="number" name="limit_amount" step="0.01" min="1" required placeholder="15000"
+                   class="w-full pl-9 pr-4 py-3 rounded-2xl input-lux font-display font-bold text-sm placeholder-slate-500" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <label for="budgetThresholdRange" class="font-semibold text-slate-300">Early Alert Threshold</label>
+            <span id="budgetThresholdLabel" class="px-2 py-0.5 rounded-full bg-gold/15 text-gold font-bold">80%</span>
+          </div>
+          <input id="budgetThresholdRange" type="range" name="alert_threshold_pct" min="10" max="100" step="5" value="80"
+                 class="w-full accent-amber-400 cursor-pointer" />
+          <p class="text-[11px] text-slate-400 mt-1">Triggers amber warning before hitting 100% cap.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full text-sm font-bold bg-gradient-to-r from-gold to-amber-300 text-obsidian hover:brightness-110 transition-all shadow-[0_10px_28px_rgba(212,175,55,0.22)]">
+          Save Budget Guardrail
+        </button>
+      </form>
+    </div>
+
+    <!-- Right 8 Cols: Active Budget Cards Grid -->
+    <div class="lg:col-span-8">
+      {% if budget_data['items'] %}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for b in budget_data['items'] %}
+        <div class="glass-surface rounded-3xl p-6 space-y-4 border {% if b.status == 'exceeded' %}border-rose-500/35{% elif b.status == 'warning' %}border-gold/35{% else %}border-white/10{% endif %}">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">{{ b.category }}</h3>
+              <span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border {% if b.status == 'exceeded' %}bg-rose-500/15 text-rose-300 border-rose-500/35{% elif b.status == 'warning' %}bg-gold/15 text-amber-200 border-gold/35{% else %}bg-emeraldglow/15 text-emerald-300 border-emeraldglow/35{% endif %}">
+                {% if b.status == 'exceeded' %}Exceeded ({{ b.utilization_pct }}%){% elif b.status == 'warning' %}Warning ({{ b.utilization_pct }}%){% else %}On Track ({{ b.utilization_pct }}%){% endif %}
+              </span>
+            </div>
+
+            <form method="POST" action="/budgets/{{ b.id }}/delete" class="m-0" data-confirm="Remove budget cap for {{ b.category }}?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <input type="hidden" name="month" value="{{ active_month }}" />
+              <button type="submit" class="p-2 rounded-full text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors" title="Remove guardrail">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </form>
+          </div>
+
+          <div class="relative w-full h-3 rounded-full bg-obsidian/80 border border-white/10 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 {% if b.status == 'exceeded' %}bg-gradient-to-r from-rose-500 to-red-400{% elif b.status == 'warning' %}bg-gradient-to-r from-amber-500 to-gold{% else %}bg-gradient-to-r from-emerald-500 to-emeraldglow{% endif %}"
+                 style="width: {{ b.bar_width_pct }}%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <div>
+              <p class="text-slate-400">Spent / Cap</p>
+              <p class="font-semibold text-white mt-0.5">{{ current_user.currency }}{{ "{:,.2f}".format(b.spent_amount) }} <span class="text-slate-400 font-normal">/ {{ current_user.currency }}{{ "{:,.0f}".format(b.limit_amount) }}</span></p>
+            </div>
+            <div class="text-right">
+              {% if b.remaining_amount >= 0 %}
+              <p class="text-slate-400">Remaining</p>
+              <p class="font-bold text-emerald-300 mt-0.5">{{ current_user.currency }}{{ "{:,.2f}".format(b.remaining_amount) }}</p>
+              {% else %}
+              <p class="text-rose-300">Over Limit</p>
+              <p class="font-bold text-rose-400 mt-0.5">{{ current_user.currency }}{{ "{:,.2f}".format(b.remaining_amount|abs) }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="glass-surface rounded-3xl py-16 px-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" /></svg>
+        </div>
+        <p class="font-display font-bold text-lg text-white">No category caps configured for {{ active_month }}</p>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Create your first monthly guardrail on the left to unlock real-time utilization alerts.</p>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

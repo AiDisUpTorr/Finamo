@@ -1,0 +1,155 @@
+{% extends "app_layout.html" %}
+
+{% block title %}Profile & Security — Finamo{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-7">
+
+  {% if saved == 'profile' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 text-emerald-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emeraldglow shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Workspace preferences updated.</span>
+  </div>
+  {% elif saved == 'password' %}
+  <div class="px-5 py-3.5 rounded-2xl bg-emeraldglow/15 border border-emeraldglow/35 text-emerald-200 text-sm flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emeraldglow shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Password rotated securely with Argon2id.</span>
+  </div>
+  {% endif %}
+  {% if error %}
+  <div class="px-5 py-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-sm">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <!-- Executive Profile Banner -->
+  <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-56 h-56 bg-gold/12 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative flex items-center gap-4">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold/30 via-electric/20 to-emeraldglow/25 border border-gold/40 flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-lg">
+        {{ current_user.name[0]|upper }}
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">{{ current_user.name }}</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold/15 text-gold border border-gold/30">{{ current_user.ebi_focus }} Focus</span>
+        </div>
+        <p class="text-sm text-slate-400 mt-0.5">
+          {{ current_user.email }}
+          {% if current_user.oauth_provider %}
+          &middot; <span class="text-emerald-300 font-medium">{{ current_user.oauth_provider|title }} OAuth 2.0 Linked</span>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="relative text-left sm:text-right">
+      <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Monthly Income Baseline</p>
+      <p class="font-display font-bold text-2xl text-emerald-300 mt-0.5">{{ current_user.currency }}{{ "{:,.2f}".format(current_user.monthly_income) }}</p>
+    </div>
+  </div>
+
+  <!-- Two Columns: Preferences Studio + Argon2id Security Vault -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Financial Baseline & Currency Studio -->
+    <div class="glass-surface rounded-3xl p-6 sm:p-8">
+      <h2 class="font-display font-bold text-xl text-white">Financial Baseline</h2>
+      <p class="text-xs text-slate-400 mt-1 mb-6">Configure your display currency, monthly income baseline, and primary EBI lane.</p>
+
+      <form method="POST" action="/profile" class="space-y-5">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+        <div>
+          <label for="p-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
+          <input id="p-name" type="text" name="name" value="{{ current_user.name }}" required
+                 class="w-full px-4 py-3 rounded-2xl input-lux text-sm" />
+        </div>
+
+        <!-- Interactive Currency Pill Picker -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">Display Currency</span>
+          <div class="grid grid-cols-5 gap-2">
+            {% for cur in currencies %}
+            <label class="cursor-pointer">
+              <input type="radio" name="currency" value="{{ cur }}" class="sr-only peer" {% if current_user.currency == cur %}checked{% endif %} />
+              <span class="flex items-center justify-center py-2.5 rounded-2xl font-display font-bold text-sm border border-white/12 bg-white/[0.04] text-slate-300 peer-checked:bg-gold peer-checked:text-obsidian peer-checked:border-gold transition-all">
+                {{ cur }}
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Interactive EBI Focus Pill Picker -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">Primary EBI Focus</span>
+          <div class="grid grid-cols-3 gap-2">
+            {% for b in ebi_buckets %}
+            <label class="cursor-pointer">
+              <input type="radio" name="ebi_focus" value="{{ b }}" class="sr-only peer" {% if current_user.ebi_focus == b %}checked{% endif %} />
+              <span class="flex items-center justify-center py-2.5 rounded-2xl text-xs font-bold border border-white/12 bg-white/[0.04] text-slate-300 peer-checked:bg-white peer-checked:text-obsidian peer-checked:border-white transition-all">
+                {{ b }}
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <label for="p-income" class="block text-xs font-semibold text-slate-300 mb-1.5">Monthly Income ({{ current_user.currency }})</label>
+          <input id="p-income" type="number" name="monthly_income" step="0.01" min="0" value="{{ current_user.monthly_income }}"
+                 class="w-full px-4 py-3 rounded-2xl input-lux font-display font-bold text-sm" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full text-sm font-bold bg-gradient-to-r from-gold to-amber-300 text-obsidian hover:brightness-110 transition-all shadow-[0_10px_28px_rgba(212,175,55,0.22)]">
+          Save Workspace Preferences
+        </button>
+      </form>
+    </div>
+
+    <!-- Security & Argon2id Password Vault -->
+    <div class="glass-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display font-bold text-xl text-white">Security Vault</h2>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emeraldglow/15 text-emerald-300 border border-emeraldglow/30">Argon2id + JWT</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1 mb-6">Rotate your password at any time. Sessions use stateless HttpOnly SameSite cookies with CSRF protection.</p>
+
+        <form method="POST" action="/profile/password" class="space-y-4">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+          {% if current_user.password_hash %}
+          <div>
+            <label for="cur-pass" class="block text-xs font-semibold text-slate-300 mb-1.5">Current Password</label>
+            <input id="cur-pass" type="password" name="current_password" required placeholder="Enter current password"
+                   class="w-full px-4 py-3 rounded-2xl input-lux text-sm placeholder-slate-500" />
+          </div>
+          {% endif %}
+
+          <div>
+            <label for="new-pass" class="block text-xs font-semibold text-slate-300 mb-1.5">New Password (min. 8 characters)</label>
+            <input id="new-pass" type="password" name="new_password" minlength="8" required placeholder="Enter strong new password"
+                   class="w-full px-4 py-3 rounded-2xl input-lux text-sm placeholder-slate-500" />
+            <div class="w-full h-1.5 rounded-full bg-white/10 mt-2 overflow-hidden">
+              <div id="passStrengthBar" class="h-full w-0 rounded-full bg-emeraldglow transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full text-sm font-semibold bg-white/10 text-white border border-white/15 hover:bg-white hover:text-obsidian transition-all mt-2">
+            Update Password
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+        <span>Active Session Protection</span>
+        <span class="text-emerald-300 font-semibold">CSRF + Rate Limit Active</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

@@ -4,26 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Finamo{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
     {% block head %}{% endblock %}
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-inner">
-            <a href="{{ url_for('landing') }}" class="nav-brand">
-                <span class="brand-icon">◈</span>
-                <span class="brand-name">Finamo</span>
-            </a>
-            <div class="nav-links">
-                <a href="{{ url_for('login') }}">Sign in</a>
-                <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+    <div class="bg-grid-layer" aria-hidden="true"></div>
+    <div class="ambient-glow-layer" aria-hidden="true"></div>
+    <div id="bubbleField" class="bubble-field-layer" aria-hidden="true"></div>
+
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <div class="nav-inner">
+                <a href="{{ url_for('landing') }}" class="nav-brand">
+                    <span class="brand-icon">◈</span>
+                    <span class="brand-name">Finamo</span>
+                </a>
+
+                {% if current_user %}
+                <div class="nav-center-links">
+                    <a href="/dashboard" class="{% if active_page == 'dashboard' %}nav-active{% endif %}">Dashboard</a>
+                    <a href="/expenses" class="{% if active_page == 'expenses' %}nav-active{% endif %}">Expenses</a>
+                    <a href="/budgets" class="{% if active_page == 'budgets' %}nav-active{% endif %}">Budgets</a>
+                    <a href="/wealth" class="{% if active_page == 'wealth' %}nav-active{% endif %}">Assets &amp; Liabilities</a>
+                    <a href="/profile" class="{% if active_page == 'profile' %}nav-active{% endif %}">Profile</a>
+                </div>
+                <div class="nav-links">
+                    <a href="/expenses/add" class="nav-signin">+ Log Expense</a>
+                    <form method="POST" action="/logout" class="inline-logout-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="nav-cta nav-logout-btn">Sign out</button>
+                    </form>
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                    </button>
+                </div>
+                {% else %}
+                <div class="nav-links">
+                    <a href="{{ url_for('login') }}" class="nav-signin">Sign in</a>
+                    <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+                </div>
+                {% endif %}
             </div>
+        </nav>
+
+        {% if current_user %}
+        <div id="mobileMenu" class="mobile-menu hidden">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/wealth">Assets &amp; Liabilities</a>
+            <a href="/profile">Profile</a>
+            <hr>
+            <a href="/logout">Sign out</a>
         </div>
-    </nav>
+        {% endif %}
+    </header>
 
     <main class="main-content">
         {% block content %}{% endblock %}
@@ -31,11 +73,17 @@
 
     <footer class="footer">
         <div class="footer-inner">
-            <span class="brand-icon">◈</span>
-            <span class="footer-name">Finamo</span>
-            <p class="footer-copy">Track every rupee. Own your finances.</p>
-            <a href="/terms">Terms and Conditions</a>
-            <a href="/privacy">Privacy Policy</a>
+            <div class="footer-brand">
+                <span class="brand-icon">◈</span>
+                <div>
+                    <span class="footer-name">Finamo</span>
+                    <p class="footer-copy">Track every rupee. Own your finances.</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="/terms">Terms and Conditions</a>
+                <a href="/privacy">Privacy Policy</a>
+            </div>
         </div>
     </footer>
 

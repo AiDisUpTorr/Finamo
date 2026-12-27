@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -213,14 +214,23 @@
         <a href="#tutorial" class="hover:text-white transition-colors">Finamo tutorial</a>
       </div>
 
-      <!-- Right: Sign in + Get started -->
+      <!-- Right: Auth / Workspace Controls -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        {% if current_user %}
+        <a href="/dashboard" class="px-4 sm:px-5 py-2 rounded-full text-sm font-semibold bg-white text-obsidian hover:bg-gold hover:text-obsidian transition-all shadow-md hover:shadow-lg active:scale-95">
+          Dashboard
+        </a>
+        <a href="/logout" class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+          Sign out
+        </a>
+        {% else %}
         <button type="button" data-open-modal="signinModal" class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
           Sign in
         </button>
         <button type="button" data-open-modal="startModal" class="px-4 sm:px-5 py-2 rounded-full text-sm font-semibold bg-white text-obsidian hover:bg-gold hover:text-obsidian transition-all shadow-md hover:shadow-lg active:scale-95">
           Get started
         </button>
+        {% endif %}
         <!-- Mobile menu toggle -->
         <button type="button" id="mobileMenuBtn" class="md:hidden p-2 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -678,18 +688,24 @@
       </button>
       <h3 id="signinTitle" class="font-display font-bold text-2xl text-white">Welcome back</h3>
       <p class="text-sm text-slate-400 mt-1 mb-6">Sign in to review your Assets, Liabilities, and EBI progress.</p>
-      <form id="signinForm" class="space-y-4">
+      <form id="signinForm" method="POST" action="/login" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <input type="hidden" name="next" value="/dashboard" />
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5" for="signinEmail">Email</label>
-          <input id="signinEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
+          <input id="signinEmail" name="email" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5" for="signinPass">Password</label>
-          <input id="signinPass" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
+          <input id="signinPass" name="password" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
         </div>
         <button type="submit" class="w-full py-3.5 rounded-full font-semibold text-sm bg-white text-midnight hover:bg-gold transition-colors">Sign in</button>
       </form>
-      <p id="signinFeedback" class="hidden mt-4 text-xs text-emerald-300 text-center">Signed in preview ready.</p>
+      <div class="mt-4 grid grid-cols-2 gap-2.5 text-center text-xs">
+        <a href="/auth/oauth/google" class="py-2.5 rounded-full border border-white/15 bg-white/5 text-slate-200 hover:border-gold transition-colors font-semibold">Google OAuth</a>
+        <a href="/auth/oauth/github" class="py-2.5 rounded-full border border-white/15 bg-white/5 text-slate-200 hover:border-gold transition-colors font-semibold">GitHub OAuth</a>
+      </div>
+      <p class="mt-4 text-xs text-slate-400 text-center">New to Finamo? <a href="/register" class="text-gold font-semibold hover:underline">Create an account</a></p>
     </div>
   </div>
 
@@ -701,7 +717,7 @@
       </button>
       <h3 id="startTitle" class="font-display font-bold text-2xl text-white">Begin with Finamo</h3>
       <p class="text-sm text-slate-400 mt-1 mb-5">Pick your first EBI focus and get started in moments.</p>
-      <form id="startForm" class="space-y-4">
+      <form id="startForm" method="GET" action="/register" class="space-y-4">
         <div class="flex flex-wrap gap-2">
           <label class="cursor-pointer">
             <input type="radio" name="focus" value="Expense" class="sr-only peer" checked />
@@ -716,10 +732,8 @@
             <span class="inline-block px-4 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-300 peer-checked:bg-emeraldglow peer-checked:text-obsidian peer-checked:border-emeraldglow transition-all">Invest</span>
           </label>
         </div>
-        <input id="startEmail" type="email" required placeholder="Your email address" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold transition-colors text-sm" />
         <button type="submit" class="w-full py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-gold to-amber-300 text-obsidian hover:brightness-110 transition-all">Create free workspace</button>
       </form>
-      <p id="startFeedback" class="hidden mt-4 text-xs text-emerald-300 text-center">Workspace invitation queued for your chosen focus.</p>
     </div>
   </div>
 
@@ -1071,16 +1085,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAllModals();
     });
-
-    // Forms preview feedback (no alerts)
-    document.getElementById('signinForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('signinFeedback').classList.remove('hidden');
-    });
-    document.getElementById('startForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('startFeedback').classList.remove('hidden');
-    });
   </script>
+  <script src="/static/js/main.js"></script>
 </body>
 </html>
