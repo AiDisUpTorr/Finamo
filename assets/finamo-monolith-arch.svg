@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 636" width="1100" height="636" role="img" aria-label="Finamo Monolithic Architecture Infrastructure — 4 Layered Stacks">
+
+  <defs>
+    <linearGradient id="ma-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#091124"/>
+      <stop offset="100%" stop-color="#070d1c"/>
+    </linearGradient>
+
+    <pattern id="ma-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#223456" stroke-width="0.7" stroke-opacity="0.44"/>
+    </pattern>
+    <pattern id="ma-grid-major" width="190" height="190" patternUnits="userSpaceOnUse">
+      <path d="M 190 0 L 0 0 0 190" fill="none" stroke="#2e4a7d" stroke-width="0.9" stroke-opacity="0.34"/>
+    </pattern>
+
+    <radialGradient id="ma-grid-mask-grad" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10"/>
+    </radialGradient>
+    <mask id="ma-grid-mask">
+      <rect width="1100" height="636" fill="url(#ma-grid-mask-grad)"/>
+    </mask>
+
+    <!-- Ambient nebula glows shining behind translucent glass cards -->
+    <radialGradient id="ma-glow-blue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ma-glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ma-glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4b483" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#a17c42" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ma-glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#4338ca" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted translucent glass card fills -->
+    <linearGradient id="ma-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182744" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#0e182d" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#09101f" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="ma-glass-deep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14223d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#080e1c" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="ma-glass-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f293a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#091624" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="ma-glass-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2b29" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#07171c" stop-opacity="0.74"/>
+    </linearGradient>
+
+    <!-- Glossy metallic/glass hairline borders -->
+    <linearGradient id="ma-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9cc0ff" stop-opacity="0.46"/>
+      <stop offset="35%" stop-color="#60a5fa" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="ma-border-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="ma-border-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5cc9c" stop-opacity="0.56"/>
+      <stop offset="50%" stop-color="#b89862" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="ma-border-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <linearGradient id="ma-sheen-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e2eeff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ma-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="ma-orb" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#6488c4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1326" stop-opacity="0.18"/>
+    </radialGradient>
+
+    <linearGradient id="ma-line-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="ma-line-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e7d0a6"/>
+      <stop offset="100%" stop-color="#9cc0ff"/>
+    </linearGradient>
+
+    <filter id="ma-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#02050c" flood-opacity="0.52"/>
+    </filter>
+    <filter id="ma-softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="ma-clip"><rect x="1" y="1" width="1098" height="634" rx="20"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .float-a { animation: floatA 6.5s ease-in-out infinite; }
+    .float-b { animation: floatB 8.2s ease-in-out infinite; }
+    .float-c { animation: floatC 7.4s ease-in-out infinite; }
+    .pulse-dot { animation: pulseDot 2.1s ease-in-out infinite; }
+    .dash-flow { stroke-dasharray: 7 7; animation: dashMove 1.8s linear infinite; }
+    .dash-flow-slow { stroke-dasharray: 10 8; animation: dashMove 3.2s linear infinite; }
+    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spin360 14s linear infinite; }
+    .sheen-sweep { animation: sweepX 8.5s ease-in-out infinite; }
+    .glow-breath { animation: glowOpacity 4.8s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(8px) translateX(4px); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-7px) translateX(-4px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-380px); opacity: 0; }
+      18% { opacity: 1; }
+      60% { transform: translateX(1480px); opacity: 1; }
+      100% { transform: translateX(1480px); opacity: 0; }
+    }
+    @keyframes glowOpacity {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 0.46; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  ]]></style>
+
+  
+  <rect x="1" y="1" width="1098" height="634" rx="20" fill="url(#ma-bg)" stroke="url(#ma-border)" stroke-width="1.2"/>
+  <g mask="url(#ma-grid-mask)">
+    <rect x="1" y="1" width="1098" height="634" rx="20" fill="url(#ma-grid)"/>
+    <rect x="1" y="1" width="1098" height="634" rx="20" fill="url(#ma-grid-major)"/>
+  </g>
+  <g clip-path="url(#ma-clip)">
+    <ellipse cx="180" cy="180" rx="300" ry="200" fill="url(#ma-glow-blue)" class="glow-breath"/>
+    <ellipse cx="920" cy="300" rx="300" ry="220" fill="url(#ma-glow-emerald)" class="glow-breath"/>
+    <ellipse cx="300" cy="460" rx="280" ry="180" fill="url(#ma-glow-violet)" class="glow-breath"/>
+    <ellipse cx="780" cy="540" rx="300" ry="150" fill="url(#ma-glow-gold)" opacity="0.7"/>
+
+    <rect x="34" y="24" width="1032" height="588" rx="20" fill="#091224" fill-opacity="0.50" stroke="url(#ma-border)" stroke-width="1.4"/>
+    <rect x="34" y="24" width="1032" height="588" rx="20" fill="none" stroke="#60a5fa" stroke-opacity="0.30" stroke-width="1.1" class="dash-flow-slow"/>
+
+    
+  <g>
+    <rect x="58" y="44" width="348" height="26" rx="13.0" fill="#062922" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="72" cy="57.0" r="3.4" fill="#34d399" class="pulse-dot"/>
+    <text x="238.0" y="60.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#a7f3d0" letter-spacing="1.0">MONOLITHIC ARCHITECTURE INFRASTRUCTURE</text>
+  </g>
+    <text x="1036" y="61" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="400" fill="#9eb0c9">Single Deployable Core · 4 Integrated Layers</text>
+    <text x="58" y="94" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#f8fafc">Stacked Glassmorphic System Topology</text>
+    <text x="1036" y="94" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="400" fill="#6ee7b7">SSR + /api/v1 + Mobile Companion → SQL</text>
+
+    
+  <g filter="url(#ma-shadow)">
+    <rect x="64" y="114" width="972" height="108" rx="14" fill="url(#ma-glass-accent)" stroke="url(#ma-border)" stroke-width="1.15"/>
+    <line x1="78" y1="114.8" x2="1022" y2="114.8" stroke="url(#ma-sheen-line)" stroke-width="1"/>
+  </g>
+    <rect x="82" y="132" width="176" height="72" rx="10" fill="#060c1a" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="98" y="156" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#38bdf8" letter-spacing="1.2">ROW 01</text>
+    <text x="98" y="178" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">FRONTEND STACK</text>
+    <circle cx="240" cy="150" r="3.4" fill="#38bdf8" class="pulse-dot"/>
+    <text x="278" y="146" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Universal Companion App (finamo-app) + Server-Rendered Web Views · Custom EBI Gauges &amp; Balance Beams</text>
+    <rect x="278" y="158" width="129" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="342.5" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">React Native 0.88</text>
+    <rect x="415" y="158" width="72" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="451.0" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">Expo 58</text>
+    <rect x="495" y="158" width="72" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="531.0" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">React 19</text>
+    <rect x="575" y="158" width="85" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="617.5" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">TypeScript</text>
+    <rect x="668" y="158" width="123" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="729.5" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">react-native-web</text>
+    <rect x="278" y="188" width="80" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="318.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Jinja2 SSR</text>
+    <rect x="366" y="188" width="68" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="400.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">HTML5</text>
+    <rect x="442" y="188" width="68" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="476.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">CSS3</text>
+    <rect x="518" y="188" width="80" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="558.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Vanilla JS</text>
+    <rect x="606" y="188" width="116" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="664.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">react-native-svg</text>
+    <rect x="730" y="188" width="141" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="800.5" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Dark Glassmorphic UI</text>
+
+  <g filter="url(#ma-shadow)">
+    <rect x="64" y="244" width="972" height="108" rx="14" fill="url(#ma-glass-emerald)" stroke="url(#ma-border-emerald)" stroke-width="1.15"/>
+    <line x1="78" y1="244.8" x2="1022" y2="244.8" stroke="url(#ma-sheen-line)" stroke-width="1"/>
+  </g>
+    <rect x="82" y="262" width="176" height="72" rx="10" fill="#060c1a" fill-opacity="0.78" stroke="#34d399" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="98" y="286" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#34d399" letter-spacing="1.2">ROW 02</text>
+    <text x="98" y="308" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">BACKEND STACK</text>
+    <circle cx="240" cy="280" r="3.4" fill="#34d399" class="pulse-dot"/>
+    <text x="278" y="276" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Unified Monolithic API &amp; SSR Engine · Deterministic Rollups &amp; Typed Client-Server Contracts</text>
+    <rect x="278" y="288" width="72" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="314.0" y="303.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">Python</text>
+    <rect x="358" y="288" width="72" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="394.0" y="303.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">FastAPI</text>
+    <rect x="438" y="288" width="98" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="487.0" y="303.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">/api/v1 REST</text>
+    <rect x="544" y="288" width="142" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="615.0" y="303.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">Pydantic Validation</text>
+    <rect x="694" y="288" width="72" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#34d399" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="730.0" y="303.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">pytest</text>
+    <rect x="278" y="318" width="286" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="421.0" y="332.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">auth · summary · expenses · budgets · wealth</text>
+    <rect x="572" y="318" width="92" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="618.0" y="332.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">tsc --noEmit</text>
+    <rect x="672" y="318" width="98" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="721.0" y="332.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Pop!_OS Linux</text>
+    <rect x="778" y="318" width="92" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="824.0" y="332.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Git / GitHub</text>
+
+  <g filter="url(#ma-shadow)">
+    <rect x="64" y="374" width="972" height="108" rx="14" fill="url(#ma-glass)" stroke="url(#ma-border-violet)" stroke-width="1.15"/>
+    <line x1="78" y1="374.8" x2="1022" y2="374.8" stroke="url(#ma-sheen-line)" stroke-width="1"/>
+  </g>
+    <rect x="82" y="392" width="176" height="72" rx="10" fill="#060c1a" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="98" y="416" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#a78bfa" letter-spacing="1.2">ROW 03</text>
+    <text x="98" y="438" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">SECURITY LAYER</text>
+    <circle cx="240" cy="410" r="3.4" fill="#a78bfa" class="pulse-dot"/>
+    <text x="278" y="406" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Zero Bank-Login Scraping · Hardware Keychain / Keystore Token Encryption · Open-Redirect Guards</text>
+    <rect x="278" y="418" width="117" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#a78bfa" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="336.5" y="433.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">Bearer JWT Auth</text>
+    <rect x="403" y="418" width="117" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#a78bfa" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="461.5" y="433.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">401 Auto-Revoke</text>
+    <rect x="528" y="418" width="91" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#a78bfa" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="573.5" y="433.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">safeNextUrl</text>
+    <rect x="627" y="418" width="129" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#a78bfa" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="691.5" y="433.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">expo-secure-store</text>
+    <rect x="278" y="448" width="159" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="357.5" y="462.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Salted/Hashed Passwords</text>
+    <rect x="445" y="448" width="122" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="506.0" y="462.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Data Minimization</text>
+    <rect x="575" y="448" width="165" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="657.5" y="462.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Clause-by-Clause Consent</text>
+    <rect x="748" y="448" width="74" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="785.0" y="462.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Full CRUD</text>
+
+  <g filter="url(#ma-shadow)">
+    <rect x="64" y="504" width="972" height="108" rx="14" fill="url(#ma-glass-deep)" stroke="url(#ma-border-gold)" stroke-width="1.15"/>
+    <line x1="78" y1="504.8" x2="1022" y2="504.8" stroke="url(#ma-sheen-line)" stroke-width="1"/>
+  </g>
+    <rect x="82" y="522" width="176" height="72" rx="10" fill="#060c1a" fill-opacity="0.78" stroke="#edd9b0" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="98" y="546" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#edd9b0" letter-spacing="1.2">ROW 04</text>
+    <text x="98" y="568" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13.8" font-weight="800" fill="#f8fafc">DATABASE LAYER</text>
+    <circle cx="240" cy="540" r="3.4" fill="#edd9b0" class="pulse-dot"/>
+    <text x="278" y="536" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Portable Single-File Dev Storage With Clean Cutover to Production Multi-User PostgreSQL</text>
+    <rect x="278" y="548" width="110" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#edd9b0" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="333.0" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">Relational SQL</text>
+    <rect x="396" y="548" width="149" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#edd9b0" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="470.5" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">SQLite (Local / Dev)</text>
+    <rect x="553" y="548" width="168" height="24" rx="12" fill="#0b152a" fill-opacity="0.90" stroke="#edd9b0" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="637.0" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="600" fill="#e2e8f0">PostgreSQL-Ready (Prod)</text>
+    <rect x="278" y="578" width="134" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="345.0" y="592.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">alert_threshold_pct</text>
+    <rect x="420" y="578" width="122" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="481.0" y="592.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">Liability due_day</text>
+    <rect x="550" y="578" width="141" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="620.5" y="592.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">EBI &amp; Wealth Records</text>
+    <rect x="699" y="578" width="74" height="22" rx="11" fill="#070e1c" fill-opacity="0.86" stroke="#64748b" stroke-opacity="0.40" stroke-width="0.9"/>
+    <text x="736.0" y="592.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="500" fill="#cbd5e1">₹ $ € £ ¥</text>
+
+    
+    <line x1="550" y1="222" x2="550" y2="244" stroke="#38bdf8" stroke-width="2" class="dash-flow"/>
+    <line x1="170" y1="222" x2="170" y2="244" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" class="dash-flow"/>
+    <polygon points="545,239 550,245 555,239" fill="#38bdf8"/>
+    <circle cx="940" cy="233" r="3" fill="#38bdf8" class="pulse-dot"/>
+    <line x1="550" y1="352" x2="550" y2="374" stroke="#34d399" stroke-width="2" class="dash-flow"/>
+    <line x1="170" y1="352" x2="170" y2="374" stroke="#34d399" stroke-width="1.6" stroke-opacity="0.7" class="dash-flow"/>
+    <polygon points="545,369 550,375 555,369" fill="#34d399"/>
+    <circle cx="940" cy="363" r="3" fill="#34d399" class="pulse-dot"/>
+    <line x1="550" y1="482" x2="550" y2="504" stroke="#a78bfa" stroke-width="2" class="dash-flow"/>
+    <line x1="170" y1="482" x2="170" y2="504" stroke="#a78bfa" stroke-width="1.6" stroke-opacity="0.7" class="dash-flow"/>
+    <polygon points="545,499 550,505 555,499" fill="#a78bfa"/>
+    <circle cx="940" cy="493" r="3" fill="#a78bfa" class="pulse-dot"/>
+    <rect x="-360" y="0" width="240" height="636" fill="url(#ma-sweep)" transform="skewX(-16)" class="sheen-sweep"/>
+  </g>
+</svg>

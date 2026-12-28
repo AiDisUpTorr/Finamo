@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 350" width="1100" height="350" role="img" aria-label="Agentic Coding Workflow — Visual Studio Code, Prompt History, and IMPLEMENTATION.md">
+
+  <defs>
+    <linearGradient id="ag-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#091124"/>
+      <stop offset="100%" stop-color="#070d1c"/>
+    </linearGradient>
+
+    <pattern id="ag-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#223456" stroke-width="0.7" stroke-opacity="0.44"/>
+    </pattern>
+    <pattern id="ag-grid-major" width="190" height="190" patternUnits="userSpaceOnUse">
+      <path d="M 190 0 L 0 0 0 190" fill="none" stroke="#2e4a7d" stroke-width="0.9" stroke-opacity="0.34"/>
+    </pattern>
+
+    <radialGradient id="ag-grid-mask-grad" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10"/>
+    </radialGradient>
+    <mask id="ag-grid-mask">
+      <rect width="1100" height="350" fill="url(#ag-grid-mask-grad)"/>
+    </mask>
+
+    <!-- Ambient nebula glows shining behind translucent glass cards -->
+    <radialGradient id="ag-glow-blue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4b483" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#a17c42" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#4338ca" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted translucent glass card fills -->
+    <linearGradient id="ag-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182744" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#0e182d" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#09101f" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="ag-glass-deep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14223d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#080e1c" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="ag-glass-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f293a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#091624" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="ag-glass-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2b29" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#07171c" stop-opacity="0.74"/>
+    </linearGradient>
+
+    <!-- Glossy metallic/glass hairline borders -->
+    <linearGradient id="ag-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9cc0ff" stop-opacity="0.46"/>
+      <stop offset="35%" stop-color="#60a5fa" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="ag-border-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="ag-border-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5cc9c" stop-opacity="0.56"/>
+      <stop offset="50%" stop-color="#b89862" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="ag-border-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <linearGradient id="ag-sheen-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e2eeff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ag-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="ag-orb" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#6488c4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1326" stop-opacity="0.18"/>
+    </radialGradient>
+
+    <linearGradient id="ag-line-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="ag-line-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e7d0a6"/>
+      <stop offset="100%" stop-color="#9cc0ff"/>
+    </linearGradient>
+
+    <filter id="ag-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#02050c" flood-opacity="0.52"/>
+    </filter>
+    <filter id="ag-softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="ag-clip"><rect x="1" y="1" width="1098" height="348" rx="20"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .float-a { animation: floatA 6.5s ease-in-out infinite; }
+    .float-b { animation: floatB 8.2s ease-in-out infinite; }
+    .float-c { animation: floatC 7.4s ease-in-out infinite; }
+    .pulse-dot { animation: pulseDot 2.1s ease-in-out infinite; }
+    .dash-flow { stroke-dasharray: 7 7; animation: dashMove 1.8s linear infinite; }
+    .dash-flow-slow { stroke-dasharray: 10 8; animation: dashMove 3.2s linear infinite; }
+    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spin360 14s linear infinite; }
+    .sheen-sweep { animation: sweepX 8.5s ease-in-out infinite; }
+    .glow-breath { animation: glowOpacity 4.8s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(8px) translateX(4px); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-7px) translateX(-4px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-380px); opacity: 0; }
+      18% { opacity: 1; }
+      60% { transform: translateX(1480px); opacity: 1; }
+      100% { transform: translateX(1480px); opacity: 0; }
+    }
+    @keyframes glowOpacity {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 0.46; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  ]]></style>
+
+  
+  <rect x="1" y="1" width="1098" height="348" rx="20" fill="url(#ag-bg)" stroke="url(#ag-border)" stroke-width="1.2"/>
+  <g mask="url(#ag-grid-mask)">
+    <rect x="1" y="1" width="1098" height="348" rx="20" fill="url(#ag-grid)"/>
+    <rect x="1" y="1" width="1098" height="348" rx="20" fill="url(#ag-grid-major)"/>
+  </g>
+  <g clip-path="url(#ag-clip)">
+    <ellipse cx="200" cy="180" rx="280" ry="200" fill="url(#ag-glow-blue)" class="glow-breath"/>
+    <ellipse cx="890" cy="175" rx="270" ry="180" fill="url(#ag-glow-violet)" class="glow-breath"/>
+
+    
+  <g class="float-b" opacity="0.52">
+    <circle cx="1044" cy="58" r="16" fill="url(#ag-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="1044" y="63.2" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#dce6f5">₹</text>
+  </g>
+    
+  <g class="float-a" opacity="0.42">
+    <circle cx="1078" cy="220" r="12" fill="url(#ag-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="1078" y="223.8" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11" font-weight="600" fill="#dce6f5">$</text>
+  </g>
+
+    
+  <g>
+    <rect x="38" y="24" width="246" height="24" rx="12.0" fill="#0a223b" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="52" cy="36.0" r="3.4" fill="#38bdf8" class="pulse-dot"/>
+    <text x="167.0" y="39.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="700" fill="#bae6fd" letter-spacing="1.1">AGENTIC CODING PLATFORM</text>
+  </g>
+    <text x="38" y="76" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">Visual Studio Code · Prompt-Driven Engineering</text>
+    <text x="38" y="96" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.9" font-weight="400" fill="#9eb0c9">End-to-end iterative build anchored by structured prompts, living architecture specs, and automated checks.</text>
+
+    
+  <g filter="url(#ag-shadow)">
+    <rect x="38" y="118" width="326" height="198" rx="15" fill="url(#ag-glass-accent)" stroke="url(#ag-border)" stroke-width="1.15"/>
+    <line x1="53" y1="118.8" x2="349" y2="118.8" stroke="url(#ag-sheen-line)" stroke-width="1"/>
+  </g>
+    <circle cx="58" cy="138" r="4" fill="#fb7185" fill-opacity="0.88"/>
+    <circle cx="72" cy="138" r="4" fill="#fbbf24" fill-opacity="0.88"/>
+    <circle cx="86" cy="138" r="4" fill="#34d399" fill-opacity="0.88"/>
+    <text x="104" y="142" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.1" font-weight="700" fill="#93c5fd">VISUAL STUDIO CODE</text>
+    <line x1="50" y1="154" x2="352" y2="154" stroke="#334155" stroke-opacity="0.72" stroke-width="0.9"/>
+    <text x="58" y="177" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.1" font-weight="400" fill="#94a3b8">finamo/</text>
+    <text x="70" y="196" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="400" fill="#6ee7b7">├── app.py · routers/api.py</text>
+    <text x="70" y="214" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="400" fill="#bae6fd">├── finamo-app/ (Expo 58)</text>
+    <text x="70" y="232" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="400" fill="#edd9b0">├── IMPLEMENTATION.md</text>
+    <text x="70" y="250" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="400" fill="#ddd6fe">├── PROMPT_HISTORY.md</text>
+    <text x="70" y="268" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="400" fill="#cbd5e1">└── tests/ (pytest + tsc)</text>
+    <rect x="58" y="282" width="132" height="20" rx="10" fill="#062922" stroke="#10b981" stroke-opacity="0.52" stroke-width="0.8"/>
+    <text x="124" y="295.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.9" font-weight="400" fill="#6ee7b7">Pop!_OS · Git Sync</text>
+    <rect x="204" y="285" width="7" height="14" fill="#38bdf8" class="cursor-blink"/>
+
+    <line x1="364" y1="217" x2="386" y2="217" stroke="#38bdf8" stroke-width="2" class="dash-flow"/>
+    <polygon points="382,212 390,217 382,222" fill="#38bdf8"/>
+
+    
+  <g filter="url(#ag-shadow)">
+    <rect x="389" y="118" width="326" height="198" rx="15" fill="url(#ag-glass)" stroke="url(#ag-border-violet)" stroke-width="1.15"/>
+    <line x1="404" y1="118.8" x2="700" y2="118.8" stroke="url(#ag-sheen-line)" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <rect x="409" y="134" width="182" height="22" rx="11.0" fill="#1b163b" fill-opacity="0.82" stroke="#8b5cf6" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="423" cy="145.0" r="3.4" fill="#a78bfa"/>
+    <text x="506.0" y="148.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.1" font-weight="700" fill="#ddd6fe" letter-spacing="0.9">PROMPT HISTORY USED</text>
+  </g>
+    <text x="409" y="179" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Structured Iterative Prompts</text>
+    <text x="409" y="200" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="400" fill="#cbd5e1">01 · Dark glass UI + grid tokens</text>
+    <text x="409" y="218" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="400" fill="#cbd5e1">02 · EBI allocation &amp; Health Arc</text>
+    <text x="409" y="236" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="400" fill="#cbd5e1">03 · /api/v1 FastAPI + SQL schema</text>
+    <text x="409" y="254" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="400" fill="#cbd5e1">04 · JWT, 401 revoke &amp; safeNextUrl</text>
+    <text x="409" y="272" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="400" fill="#cbd5e1">05 · Expo 58 + RN 0.88 companion</text>
+    <text x="409" y="297" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.8" font-weight="400" fill="#a78bfa">Reproducible log · auditable decisions</text>
+
+    <line x1="715" y1="217" x2="737" y2="217" stroke="#e5cc9c" stroke-width="2" class="dash-flow"/>
+    <polygon points="733,212 741,217 733,222" fill="#e5cc9c"/>
+
+    
+  <g filter="url(#ag-shadow)">
+    <rect x="740" y="118" width="322" height="198" rx="15" fill="url(#ag-glass-deep)" stroke="url(#ag-border-gold)" stroke-width="1.15"/>
+    <line x1="755" y1="118.8" x2="1047" y2="118.8" stroke="url(#ag-sheen-line)" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <rect x="760" y="134" width="176" height="22" rx="11.0" fill="#221c12" fill-opacity="0.82" stroke="#c9ab73" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="774" cy="145.0" r="3.4" fill="#edd9b0"/>
+    <text x="854.0" y="148.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.1" font-weight="700" fill="#edd9b0" letter-spacing="0.9">IMPLEMENTATION.md</text>
+  </g>
+    <text x="760" y="179" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Living Architecture Blueprint</text>
+    <text x="760" y="200" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1">• Phase-by-phase build milestones</text>
+    <text x="760" y="218" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1">• API contract specs &amp; DB schema</text>
+    <text x="760" y="236" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1">• Security &amp; consent checklist</text>
+    <text x="760" y="254" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1">• Verification gates: pytest + tsc</text>
+    <text x="760" y="272" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1">• Deployment &amp; rollback runbook</text>
+    <rect x="760" y="282" width="148" height="20" rx="10" fill="#1f1b14" stroke="#c9ab73" stroke-opacity="0.52" stroke-width="0.8"/>
+    <text x="834" y="295.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.9" font-weight="400" fill="#edd9b0">Single Source of Truth</text>
+
+    <rect x="-360" y="0" width="240" height="350" fill="url(#ag-sweep)" transform="skewX(-16)" class="sheen-sweep"/>
+  </g>
+</svg>

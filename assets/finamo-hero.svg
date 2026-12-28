@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Finamo — Let Money Work For You">
+
+  <defs>
+    <linearGradient id="hr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#091124"/>
+      <stop offset="100%" stop-color="#070d1c"/>
+    </linearGradient>
+
+    <pattern id="hr-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#223456" stroke-width="0.7" stroke-opacity="0.44"/>
+    </pattern>
+    <pattern id="hr-grid-major" width="190" height="190" patternUnits="userSpaceOnUse">
+      <path d="M 190 0 L 0 0 0 190" fill="none" stroke="#2e4a7d" stroke-width="0.9" stroke-opacity="0.34"/>
+    </pattern>
+
+    <radialGradient id="hr-grid-mask-grad" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10"/>
+    </radialGradient>
+    <mask id="hr-grid-mask">
+      <rect width="1100" height="300" fill="url(#hr-grid-mask-grad)"/>
+    </mask>
+
+    <!-- Ambient nebula glows shining behind translucent glass cards -->
+    <radialGradient id="hr-glow-blue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hr-glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hr-glow-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4b483" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#a17c42" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hr-glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#4338ca" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0b1222" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted translucent glass card fills -->
+    <linearGradient id="hr-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182744" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#0e182d" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#09101f" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="hr-glass-deep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14223d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#080e1c" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="hr-glass-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f293a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#091624" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="hr-glass-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2b29" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#07171c" stop-opacity="0.74"/>
+    </linearGradient>
+
+    <!-- Glossy metallic/glass hairline borders -->
+    <linearGradient id="hr-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9cc0ff" stop-opacity="0.46"/>
+      <stop offset="35%" stop-color="#60a5fa" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="hr-border-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="hr-border-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5cc9c" stop-opacity="0.56"/>
+      <stop offset="50%" stop-color="#b89862" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="hr-border-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <linearGradient id="hr-sheen-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e2eeff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="hr-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#c7e0ff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="hr-orb" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#6488c4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1326" stop-opacity="0.18"/>
+    </radialGradient>
+
+    <linearGradient id="hr-line-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="hr-line-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e7d0a6"/>
+      <stop offset="100%" stop-color="#9cc0ff"/>
+    </linearGradient>
+
+    <filter id="hr-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#02050c" flood-opacity="0.52"/>
+    </filter>
+    <filter id="hr-softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="hr-clip"><rect x="1" y="1" width="1098" height="298" rx="20"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .float-a { animation: floatA 6.5s ease-in-out infinite; }
+    .float-b { animation: floatB 8.2s ease-in-out infinite; }
+    .float-c { animation: floatC 7.4s ease-in-out infinite; }
+    .pulse-dot { animation: pulseDot 2.1s ease-in-out infinite; }
+    .dash-flow { stroke-dasharray: 7 7; animation: dashMove 1.8s linear infinite; }
+    .dash-flow-slow { stroke-dasharray: 10 8; animation: dashMove 3.2s linear infinite; }
+    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spin360 14s linear infinite; }
+    .sheen-sweep { animation: sweepX 8.5s ease-in-out infinite; }
+    .glow-breath { animation: glowOpacity 4.8s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(8px) translateX(4px); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-7px) translateX(-4px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-380px); opacity: 0; }
+      18% { opacity: 1; }
+      60% { transform: translateX(1480px); opacity: 1; }
+      100% { transform: translateX(1480px); opacity: 0; }
+    }
+    @keyframes glowOpacity {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 0.46; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  ]]></style>
+
+  
+  <rect x="1" y="1" width="1098" height="298" rx="20" fill="url(#hr-bg)" stroke="url(#hr-border)" stroke-width="1.2"/>
+  <g mask="url(#hr-grid-mask)">
+    <rect x="1" y="1" width="1098" height="298" rx="20" fill="url(#hr-grid)"/>
+    <rect x="1" y="1" width="1098" height="298" rx="20" fill="url(#hr-grid-major)"/>
+  </g>
+  <g clip-path="url(#hr-clip)">
+    <ellipse cx="210" cy="115" rx="340" ry="220" fill="url(#hr-glow-blue)" class="glow-breath"/>
+    <ellipse cx="890" cy="185" rx="330" ry="210" fill="url(#hr-glow-emerald)" class="glow-breath"/>
+    <ellipse cx="550" cy="285" rx="300" ry="120" fill="url(#hr-glow-gold)" opacity="0.65"/>
+
+    
+  <g class="float-a" opacity="0.74">
+    <circle cx="92" cy="132" r="24" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="92" y="140.1" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="23" font-weight="600" fill="#dce6f5">₹</text>
+  </g>
+    
+  <g class="float-b" opacity="0.6">
+    <circle cx="178" cy="224" r="18" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="178" y="229.9" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="17" font-weight="600" fill="#dce6f5">€</text>
+  </g>
+    
+  <g class="float-c" opacity="0.48">
+    <circle cx="290" cy="96" r="15" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="290" y="100.9" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#dce6f5">£</text>
+  </g>
+    
+  <g class="float-b" opacity="0.72">
+    <circle cx="995" cy="118" r="23" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="995" y="125.7" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#dce6f5">$</text>
+  </g>
+    
+  <g class="float-a" opacity="0.6">
+    <circle cx="920" cy="222" r="19" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="920" y="228.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#dce6f5">¥</text>
+  </g>
+    
+  <g class="float-c" opacity="0.48">
+    <circle cx="815" cy="88" r="15" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="815" y="92.9" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#dce6f5">₹</text>
+  </g>
+    
+  <g class="float-c" opacity="0.44">
+    <circle cx="1042" cy="238" r="14" fill="url(#hr-orb)" stroke="#93c5fd" stroke-opacity="0.26" stroke-width="1"/>
+    <text x="1042" y="242.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13" font-weight="600" fill="#dce6f5">€</text>
+  </g>
+
+    
+  <g filter="url(#hr-shadow)">
+    <rect x="220" y="22" width="660" height="44" rx="22" fill="url(#hr-glass)" stroke="url(#hr-border)" stroke-width="1.15"/>
+    <line x1="242" y1="22.8" x2="858" y2="22.8" stroke="url(#hr-sheen-line)" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <polygon points="254.0,31.1 265.0,37.6 265.0,50.4 254.0,56.9 243.0,50.4 243.0,37.6" fill="#0c203f" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 254.0 44.0 L 254.0 31.1 M 254.0 44.0 L 265.0 37.6 M 254.0 44.0 L 243.0 37.6 M 254.0 44.0 L 254.0 56.9" stroke="#93c5fd" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M 248.5 45.8 L 254.0 40.3 L 259.5 45.8" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="276" y="49" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#f8fafc" letter-spacing="0.2">Finamo</text>
+    <text x="415" y="48.5" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="500" fill="#a8b8d0">EBI Rule</text>
+    <text x="498" y="48.5" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="500" fill="#a8b8d0">Web &amp; Mobile</text>
+    <text x="612" y="48.5" text-anchor="start" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="500" fill="#a8b8d0">Privacy-First</text>
+    
+  <g>
+    <rect x="716" y="31" width="146" height="26" rx="13.0" fill="#062922" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="730" cy="44.0" r="3.4" fill="#34d399" class="pulse-dot"/>
+    <text x="795.0" y="47.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#6ee7b7" letter-spacing="0.9">PLATFORM READY</text>
+  </g>
+
+    
+  <g>
+    <rect x="416" y="86" width="268" height="26" rx="13.0" fill="#1f1b14" fill-opacity="0.82" stroke="#c9ab73" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="430" cy="99.0" r="3.4" fill="#e5cc9c"/>
+    <text x="556.0" y="102.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.8" font-weight="700" fill="#edd9b0" letter-spacing="1.4">EXPENSE · BUDGET · INVEST</text>
+  </g>
+
+    <text x="550" y="168" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="-1.2">Finamo</text>
+    <text x="550" y="204" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="700" fill="url(#hr-line-gold)" letter-spacing="0.2">Let Money Work For You</text>
+    <text x="550" y="232" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="13.2" font-weight="400" fill="#b0c0d8">Personal Finance, Cash-Flow Discipline &amp; Net-Worth Intelligence · Multi-Currency (₹ $ € £ ¥)</text>
+
+    
+  <g>
+    <rect x="256" y="250" width="174" height="26" rx="13.0" fill="#0a1f36" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="270" cy="263.0" r="3.4" fill="#38bdf8"/>
+    <text x="349.0" y="266.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.3" font-weight="700" fill="#bae6fd" letter-spacing="0.8">FASTAPI + EXPO 58</text>
+  </g>
+    
+  <g>
+    <rect x="444" y="250" width="212" height="26" rx="13.0" fill="#1a1738" fill-opacity="0.82" stroke="#8b5cf6" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="458" cy="263.0" r="3.4" fill="#a78bfa"/>
+    <text x="556.0" y="266.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.3" font-weight="700" fill="#ddd6fe" letter-spacing="0.8">MONOLITHIC ARCHITECTURE</text>
+  </g>
+    
+  <g>
+    <rect x="670" y="250" width="174" height="26" rx="13.0" fill="#072722" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.62" stroke-width="1"/>
+    <circle cx="684" cy="263.0" r="3.4" fill="#34d399"/>
+    <text x="763.0" y="266.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.3" font-weight="700" fill="#a7f3d0" letter-spacing="0.8">ZERO BANK SCRAPING</text>
+  </g>
+
+    <rect x="-360" y="0" width="240" height="300" fill="url(#hr-sweep)" transform="skewX(-16)" class="sheen-sweep"/>
+  </g>
+</svg>

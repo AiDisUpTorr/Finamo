@@ -33,10 +33,9 @@
 
 ## **Live UI Preview**
 
-> **Click the Finamo interface below to open the deployed app.** *(Replace the `href` with your live production URL after deploying to Vercel / Cloudflare Pages / Render / VPS.)*
+> **Click the Finamo interface below to open the deployed app.** *(Pass `--live-url https://your-app-domain` to `generate_finamo_readme.py` to swap in your live URL.)*
 
 <div align="center">
-  <!-- Glassmorphic browser bezel matching the obsidian grid theme -->
   <a href="https://github.com/AiDisUpTorr/Finamo" target="_blank" rel="noopener noreferrer">
     <img src="./assets/finamo-ui-frame-top.svg" alt="Finamo Deployed UI Frame" width="100%" />
     <img src="./assets/finamo-ui-preview.jpg" alt="Finamo — Let Money Work For You Web UI (Finamo Command, Focus Mix, Health Arc)" width="100%" />
@@ -184,7 +183,7 @@ All four Finamo layers operate inside one cohesive **Monolithic Architecture Inf
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/AiDisUpTorr/Finamo.git](https://github.com/AiDisUpTorr/Finamo.git)
+git clone https://github.com/AiDisUpTorr/Finamo.git
 cd Finamo
 
 # 2. Run the FastAPI backend & SSR web app
