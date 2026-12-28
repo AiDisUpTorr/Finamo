@@ -7,3 +7,7 @@ __pycache__/
 .env
 .DS_Store
 .claude/plans/
+finamo-app/node_modules/
+finamo-app/.expo/
+finamo-app/dist/
+finamo-app/web-build/

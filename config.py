@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     # Security controls
     cookie_secure: bool = False
     auth_rate_limit_per_minute: int = 15
+    cors_origins: str = (
+        "http://localhost:8081,http://127.0.0.1:8081,"
+        "http://localhost:19006,http://127.0.0.1:19006"
+    )
 
     # Optional OAuth 2.0 Social Login (activates automatically when client IDs are set)
     google_client_id: str = ""
@@ -29,6 +33,10 @@ class Settings(BaseSettings):
     github_client_id: str = ""
     github_client_secret: str = ""
     oauth_redirect_base_url: str = "http://127.0.0.1:5001"
+
+    @property
+    def parsed_cors_origins(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
     def normalized_database_url(self) -> str:

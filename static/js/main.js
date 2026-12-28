@@ -1,4 +1,4 @@
-// 1:1 Ambient Currency Bubbles & Mobile Menu (exact presets from landing.html)
+// 1:1 Ambient Currency Bubbles & Accessible Mobile Menu
 (function () {
     const container = document.getElementById('bubbleField');
     if (container && container.children.length === 0) {
@@ -37,14 +37,37 @@
 
     const menuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    if (menuBtn && mobileMenu && !document.getElementById('tutorialModal')) {
-        menuBtn.addEventListener('click', function () {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                mobileMenu.classList.add('hidden');
+    if (menuBtn && mobileMenu) {
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (!document.getElementById('tutorialModal')) {
+            menuBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
             });
+            mobileMenu.querySelectorAll('a, button').forEach(function (el) {
+                el.addEventListener('click', closeMobileMenu);
+            });
+        }
+
+        document.addEventListener('click', function (e) {
+            if (
+                !mobileMenu.classList.contains('hidden') &&
+                !mobileMenu.contains(e.target) &&
+                !menuBtn.contains(e.target)
+            ) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                closeMobileMenu();
+            }
         });
     }
 })();
@@ -87,13 +110,50 @@
 })();
 
 
-// Interactive Budget Threshold Slider & Password Strength Meter
+// Interactive Budget Threshold Slider, Existing Cap Pre-Fill & Password Strength Meter
 (function () {
     const threshRange = document.getElementById('budgetThresholdRange');
     const threshLabel = document.getElementById('budgetThresholdLabel');
+    const budgetCat = document.getElementById('b-cat');
+    const budgetLimit = document.getElementById('b-limit');
+
+    function setThresholdVal(val) {
+        if (threshRange && threshLabel) {
+            threshRange.value = String(val);
+            threshLabel.textContent = val + '%';
+        }
+    }
+
     if (threshRange && threshLabel) {
         threshRange.addEventListener('input', function () {
             threshLabel.textContent = threshRange.value + '%';
+        });
+    }
+
+    if (budgetCat && budgetLimit) {
+        function syncSelectedBudgetCategory() {
+            const opt = budgetCat.selectedOptions[0];
+            if (!opt) return;
+            const existingLimit = opt.getAttribute('data-limit');
+            const existingThresh = opt.getAttribute('data-threshold');
+            if (existingLimit) {
+                budgetLimit.value = existingLimit;
+                if (existingThresh) setThresholdVal(existingThresh);
+            }
+        }
+
+        budgetCat.addEventListener('change', syncSelectedBudgetCategory);
+
+        document.querySelectorAll('[data-edit-budget]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cat = btn.getAttribute('data-category');
+                const lim = btn.getAttribute('data-limit');
+                const thr = btn.getAttribute('data-threshold');
+                if (cat) budgetCat.value = cat;
+                if (lim) budgetLimit.value = lim;
+                if (thr) setThresholdVal(thr);
+                budgetLimit.focus();
+            });
         });
     }
 

@@ -9,15 +9,33 @@ from sqlalchemy.orm import Session
 
 from config import get_settings
 from database.db import check_db_health, get_db
-from database.models import User
-from security.auth import get_current_user
+from database.models import (
+    ASSET_CATEGORIES,
+    EBI_BUCKETS,
+    EXPENSE_CATEGORIES,
+    LIABILITY_CATEGORIES,
+    PAYMENT_METHODS,
+    SUPPORTED_CURRENCIES,
+    User,
+)
+from security.auth import create_access_token, get_current_user
 from security.csrf import verify_csrf_token
+from security.middleware import rate_limit_auth
 from services import ServiceValidationError
+from services.auth_service import (
+    authenticate_user,
+    change_user_password,
+    register_user,
+    update_user_profile,
+)
 from services.budget_service import delete_budget, get_budget_status_list, upsert_budget
 from services.expense_service import (
     create_expense,
+    current_month_key,
     delete_expense,
+    get_user_expense,
     list_expenses,
+    summarize_month_expenses,
     update_expense,
 )
 from services.wealth_service import (
@@ -28,6 +46,30 @@ from services.wealth_service import (
 )
 
 router = APIRouter()
+
+
+class RegisterIn(BaseModel):
+    name: str = Field(..., min_length=2, max_length=120)
+    email: str = Field(..., min_length=3, max_length=255)
+    password: str = Field(..., min_length=8, max_length=128)
+    ebi_focus: str = "Expense"
+
+
+class LoginIn(BaseModel):
+    email: str
+    password: str
+
+
+class ProfileUpdateIn(BaseModel):
+    name: str = Field(..., min_length=2, max_length=120)
+    currency: str = "₹"
+    monthly_income: Decimal = Field(default=Decimal("0.00"), ge=0)
+    ebi_focus: str = "Expense"
+
+
+class PasswordUpdateIn(BaseModel):
+    current_password: str | None = None
+    new_password: str = Field(..., min_length=8, max_length=128)
 
 
 class ExpenseIn(BaseModel):
@@ -55,6 +97,36 @@ class WealthItemIn(BaseModel):
     amount: Decimal = Field(..., gt=0)
     due_day: int | None = Field(default=None, ge=1, le=31)
     notes: str | None = None
+
+
+def _serialize_user(u: User) -> dict[str, Any]:
+    return {
+        "id": u.id,
+        "name": u.name,
+        "email": u.email,
+        "currency": u.currency,
+        "monthly_income": float(u.monthly_income or 0),
+        "ebi_focus": u.ebi_focus,
+        "oauth_provider": u.oauth_provider,
+        "has_password": bool(u.password_hash),
+    }
+
+
+def _build_meta() -> dict[str, Any]:
+    settings = get_settings()
+    return {
+        "categories": list(EXPENSE_CATEGORIES),
+        "ebi_buckets": list(EBI_BUCKETS),
+        "payment_methods": list(PAYMENT_METHODS),
+        "asset_categories": list(ASSET_CATEGORIES),
+        "liability_categories": list(LIABILITY_CATEGORIES),
+        "currencies": list(SUPPORTED_CURRENCIES),
+        "current_month": current_month_key(),
+        "oauth_enabled": {
+            "google": settings.google_oauth_enabled,
+            "github": settings.github_oauth_enabled,
+        },
+    }
 
 
 def _serialize_expense(e) -> dict[str, Any]:
@@ -98,6 +170,105 @@ def health_check(db: Session = Depends(get_db)):
     return JSONResponse(status_code=code, content=payload)
 
 
+@router.get("/api/v1/meta", tags=["Auth"])
+def api_meta():
+    return _build_meta()
+
+
+@router.post("/api/v1/auth/register", status_code=status.HTTP_201_CREATED, tags=["Auth"])
+def api_register(
+    payload: RegisterIn,
+    _rl: None = Depends(rate_limit_auth),
+    db: Session = Depends(get_db),
+):
+    try:
+        user = register_user(
+            db,
+            name=payload.name,
+            email=payload.email,
+            password=payload.password,
+            ebi_focus=payload.ebi_focus,
+        )
+    except ServiceValidationError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    token, _ = create_access_token(user.id, user.email)
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": _serialize_user(user),
+        "meta": _build_meta(),
+    }
+
+
+@router.post("/api/v1/auth/login", tags=["Auth"])
+def api_login(
+    payload: LoginIn,
+    _rl: None = Depends(rate_limit_auth),
+    db: Session = Depends(get_db),
+):
+    user = authenticate_user(db, email=payload.email, password=payload.password)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password.",
+        )
+    token, _ = create_access_token(user.id, user.email)
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": _serialize_user(user),
+        "meta": _build_meta(),
+    }
+
+
+@router.get("/api/v1/auth/me", tags=["Auth"])
+def api_me(user: User = Depends(get_current_user)):
+    return {"user": _serialize_user(user), "meta": _build_meta()}
+
+
+@router.put("/api/v1/profile", tags=["Profile"])
+def api_update_profile(
+    payload: ProfileUpdateIn,
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    verify_csrf_token(request)
+    try:
+        updated = update_user_profile(
+            db,
+            user=user,
+            name=payload.name,
+            currency=payload.currency,
+            monthly_income=payload.monthly_income,
+            ebi_focus=payload.ebi_focus,
+        )
+    except ServiceValidationError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    return {"user": _serialize_user(updated)}
+
+
+@router.post("/api/v1/profile/password", tags=["Profile"])
+def api_change_password(
+    payload: PasswordUpdateIn,
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    verify_csrf_token(request)
+    try:
+        updated = change_user_password(
+            db,
+            user=user,
+            current_password=payload.current_password,
+            new_password=payload.new_password,
+        )
+    except ServiceValidationError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    return {"updated": True, "user": _serialize_user(updated)}
+
+
 @router.get("/api/v1/summary", tags=["EBI Summary"])
 def api_summary(
     month: str | None = None,
@@ -106,6 +277,7 @@ def api_summary(
 ):
     try:
         summary = get_ebi_dashboard_summary(db, user, month=month)
+        recent = list_expenses(db, user_id=user.id, month=summary["month"], limit=8)
     except ServiceValidationError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -118,6 +290,7 @@ def api_summary(
         "trajectory_mode": summary["trajectory_mode"],
         "is_pro_mode": summary["is_pro_mode"],
         "ebi_split": summary["ebi_split"],
+        "recent_expenses": [_serialize_expense(r) for r in recent],
         "expenses": {
             "count": summary["expenses"]["count"],
             "total_outflow": float(summary["expenses"]["total_outflow"]),
@@ -125,6 +298,7 @@ def api_summary(
             "expense_bucket_total": float(summary["expenses"]["expense_bucket_total"]),
             "budget_bucket_total": float(summary["expenses"]["budget_bucket_total"]),
             "invest_bucket_total": float(summary["expenses"]["invest_bucket_total"]),
+            "recurring_total": float(summary["expenses"]["recurring_total"]),
             "by_category": {
                 k: float(v) for k, v in summary["expenses"]["by_category"].items()
             },
@@ -135,13 +309,24 @@ def api_summary(
             "overall_utilization_pct": summary["budgets"]["overall_utilization_pct"],
             "alerts_count": summary["budgets"]["alerts_count"],
             "exceeded_count": summary["budgets"]["exceeded_count"],
+            "items": [
+                {
+                    **item,
+                    "limit_amount": float(item["limit_amount"]),
+                    "spent_amount": float(item["spent_amount"]),
+                    "remaining_amount": float(item["remaining_amount"]),
+                }
+                for item in summary["budgets"]["items"]
+            ],
         },
         "wealth": {
             "total_assets": float(summary["wealth"]["total_assets"]),
             "total_liabilities": float(summary["wealth"]["total_liabilities"]),
             "net_worth": float(summary["wealth"]["net_worth"]),
+            "asset_share_pct": summary["wealth"]["asset_share_pct"],
             "beam_tilt_deg": summary["wealth"]["beam_tilt_deg"],
             "verdict": summary["wealth"]["verdict"],
+            "verdict_tone": summary["wealth"]["verdict_tone"],
         },
     }
 
@@ -164,9 +349,22 @@ def api_list_expenses(
             ebi_bucket=ebi_bucket,
             q=q,
         )
+        stats = summarize_month_expenses(db, user_id=user.id, month=month)
     except ServiceValidationError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {"items": [_serialize_expense(r) for r in rows]}
+    return {
+        "items": [_serialize_expense(r) for r in rows],
+        "stats": {
+            "month": stats["month"],
+            "count": stats["count"],
+            "total_outflow": float(stats["total_outflow"]),
+            "non_invest_spend": float(stats["non_invest_spend"]),
+            "expense_bucket_total": float(stats["expense_bucket_total"]),
+            "budget_bucket_total": float(stats["budget_bucket_total"]),
+            "invest_bucket_total": float(stats["invest_bucket_total"]),
+            "recurring_total": float(stats["recurring_total"]),
+        },
+    }
 
 
 @router.post("/api/v1/expenses", status_code=status.HTTP_201_CREATED, tags=["Expenses"])
@@ -193,6 +391,18 @@ def api_create_expense(
     except ServiceValidationError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return _serialize_expense(created)
+
+
+@router.get("/api/v1/expenses/{expense_id}", tags=["Expenses"])
+def api_get_expense(
+    expense_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    item = get_user_expense(db, user_id=user.id, expense_id=expense_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Expense not found.")
+    return _serialize_expense(item)
 
 
 @router.put("/api/v1/expenses/{expense_id}", tags=["Expenses"])
@@ -253,6 +463,8 @@ def api_list_budgets(
         "total_budgeted": float(data["total_budgeted"]),
         "total_spent_in_budgets": float(data["total_spent_in_budgets"]),
         "overall_utilization_pct": data["overall_utilization_pct"],
+        "alerts_count": data["alerts_count"],
+        "exceeded_count": data["exceeded_count"],
         "items": [
             {
                 **item,
@@ -319,6 +531,7 @@ def api_get_wealth(
         "asset_share_pct": data["asset_share_pct"],
         "beam_tilt_deg": data["beam_tilt_deg"],
         "verdict": data["verdict"],
+        "verdict_tone": data["verdict_tone"],
         "assets": [_serialize_wealth_item(i) for i in data["assets"]],
         "liabilities": [_serialize_wealth_item(i) for i in data["liabilities"]],
     }
