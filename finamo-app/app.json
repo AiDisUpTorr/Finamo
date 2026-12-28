@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Finamo",
+    "slug": "finamo",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B14",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.finamo.command"
+    },
+    "android": {
+      "package": "app.finamo.command",
+      "adaptiveIcon": {
+        "backgroundColor": "#070B14"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}
